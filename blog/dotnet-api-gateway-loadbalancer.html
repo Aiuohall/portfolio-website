@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecting High-Throughput .NET Backends — Abu Aiuohall Md Ratul</title>
+  <meta name="description" content="A practical guide to designing resilient .NET microservices using API Gateways, YARP, intelligent load balancing, and health check-driven fault tolerance.">
+  <meta name="theme-color" content="#06050b">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.body.classList.add('light-theme');}catch(e){}</script>
+</head>
+<body>
+
+  <div class="article-topbar">
+    <a class="back-home" href="../index.html#blog"><i class="ti ti-arrow-left"></i> Back to portfolio</a>
+    <span class="nav-logo-text">Aiuohall<span style="color:var(--accent)">.</span></span>
+  </div>
+
+  <article class="article-wrap">
+    <span class="article-cat cat-red"><i class="ti ti-server-2"></i> Distributed Systems &amp; .NET</span>
+    <h1 class="article-title">Architecting High-Throughput .NET Backends: API Gateways, Load Balancing &amp; Zero-Downtime Resilience</h1>
+    <div class="article-meta">
+      <span><i class="ti ti-calendar"></i> November 2026</span>
+      <span><i class="ti ti-clock"></i> 9 min read</span>
+      <span><i class="ti ti-user"></i> Abu Aiuohall Md Ratul</span>
+    </div>
+
+    <div class="article-cover">
+      <svg viewBox="0 0 760 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="covGNet" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2a0d14"/>
+            <stop offset="1" stop-color="#12060a"/>
+          </linearGradient>
+          <linearGradient id="netPulseG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff3344" stop-opacity="0.8"/>
+            <stop offset="1" stop-color="#ff8833" stop-opacity="0.8"/>
+          </linearGradient>
+        </defs>
+        <rect width="760" height="240" fill="url(#covGNet)"/>
+        
+        <!-- Grid lines -->
+        <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+          <line x1="0" y1="60" x2="760" y2="60"/>
+          <line x1="0" y1="120" x2="760" y2="120"/>
+          <line x1="0" y1="180" x2="760" y2="180"/>
+          <line x1="190" y1="0" x2="190" y2="240"/>
+          <line x1="380" y1="0" x2="380" y2="240"/>
+          <line x1="570" y1="0" x2="570" y2="240"/>
+        </g>
+
+        <!-- Gateway Node -->
+        <rect x="70" y="85" width="130" height="70" rx="12" fill="rgba(255,51,68,0.18)" stroke="#ff3344" stroke-width="2"/>
+        <text x="135" y="118" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-weight="700" font-size="14">API Gateway</text>
+        <text x="135" y="138" text-anchor="middle" fill="#ff8833" font-family="Inter, sans-serif" font-size="11">YARP / Proxy</text>
+
+        <!-- Connecting Flows -->
+        <path d="M 200 120 C 270 120, 290 65, 360 65" fill="none" stroke="url(#netPulseG)" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <path d="M 200 120 C 270 120, 290 120, 360 120" fill="none" stroke="url(#netPulseG)" stroke-width="2.5"/>
+        <path d="M 200 120 C 270 120, 290 175, 360 175" fill="none" stroke="url(#netPulseG)" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+        <!-- Load Balancer Core -->
+        <rect x="360" y="40" width="130" height="50" rx="10" fill="rgba(255,136,51,0.15)" stroke="#ff8833" stroke-width="1.8"/>
+        <text x="425" y="68" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-weight="600" font-size="13">Worker Pod 01</text>
+        <text x="425" y="82" text-anchor="middle" fill="#22c55e" font-family="Inter, sans-serif" font-size="10">● Healthy · 24ms</text>
+
+        <rect x="360" y="95" width="130" height="50" rx="10" fill="rgba(255,136,51,0.15)" stroke="#ff8833" stroke-width="1.8"/>
+        <text x="425" y="123" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-weight="600" font-size="13">Worker Pod 02</text>
+        <text x="425" y="137" text-anchor="middle" fill="#22c55e" font-family="Inter, sans-serif" font-size="10">● Healthy · 19ms</text>
+
+        <rect x="360" y="150" width="130" height="50" rx="10" fill="rgba(255,136,51,0.15)" stroke="#ff8833" stroke-width="1.8"/>
+        <text x="425" y="178" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-weight="600" font-size="13">Worker Pod 03</text>
+        <text x="425" y="192" text-anchor="middle" fill="#22c55e" font-family="Inter, sans-serif" font-size="10">● Healthy · 21ms</text>
+
+        <!-- Database & Distributed Store -->
+        <path d="M 490 65 C 540 65, 550 120, 590 120" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+        <path d="M 490 120 L 590 120" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+        <path d="M 490 175 C 540 175, 550 120, 590 120" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+
+        <rect x="590" y="85" width="120" height="70" rx="12" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-width="1.8"/>
+        <text x="650" y="118" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-weight="700" font-size="13">PostgreSQL / Redis</text>
+        <text x="650" y="138" text-anchor="middle" fill="#4ade80" font-family="Inter, sans-serif" font-size="11">Shared State</text>
+      </svg>
+    </div>
+
+    <div class="article-body">
+      <p class="lead">When an application transitions from a single server to multiple distributed microservices, the easiest mistake to make is letting frontend clients talk directly to internal microservices. Latency multiplies, security perimeters crumble, and a single downed service cascades into system-wide failure. The cure is a disciplined combination of an API Gateway and intelligent load balancing.</p>
+
+      <p>In the .NET ecosystem, the introduction of <strong>YARP (Yet Another Reverse Proxy)</strong> and ASP.NET Core's native middleware pipelines transformed how we approach backend routing, TLS offloading, token validation, and traffic distribution. Here is an architectural deep dive into how I approach, implement, and test these patterns in production projects.</p>
+
+      <h2>The Problem: <span class="h2-accent">Microservice Sprawl</span></h2>
+      <p>Without a gateway, every client—whether a web browser running Next.js or a mobile client—must hold addresses for the authentication service, product catalog, payment handler, and real-time event hub. If an internal service changes its port or shifts to a new private IP, the client breaks. Worse, every service must independently handle:</p>
+      <ul>
+        <li>Cross-Origin Resource Sharing (CORS) rules</li>
+        <li>JWT decryption, signature verification, and claims checking</li>
+        <li>SSL/TLS termination and certificates</li>
+        <li>Rate limiting against malicious scraping and DDoS spikes</li>
+      </ul>
+
+      <p>By placing an <strong>API Gateway</strong> as the single point of ingress, we create a clean abstraction barrier. External clients only know <code>api.domain.com</code>; the internal topology remains completely private and modular.</p>
+
+      <h2>Implementing YARP in <span class="h2-accent">ASP.NET Core</span></h2>
+      <p>While Ocelot was the de facto .NET gateway standard for years, Microsoft's <strong>YARP</strong> has become the modern gold standard due to its zero-allocation performance, native integration with Kestrel, and deep extensibility. Setting up dynamic routing in <code>appsettings.json</code> separates concerns cleanly:</p>
+
+      <figure class="article-fig">
+        <div class="fig-title">Reverse Proxy Architecture: Ingress, Load Balancing &amp; Backends</div>
+        <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background Grid -->
+          <line class="chart-grid" x1="40" y1="70" x2="660" y2="70"/>
+          <line class="chart-grid" x1="40" y1="140" x2="660" y2="140"/>
+          <line class="chart-grid" x1="40" y1="210" x2="660" y2="210"/>
+
+          <!-- Client -->
+          <rect x="40" y="110" width="100" height="60" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8e8b9a" stroke-width="1.5"/>
+          <text class="chart-val" x="90" y="138" text-anchor="middle" style="fill:#f4f3f6;font-size:12px;">Web Client</text>
+          <text class="chart-label" x="90" y="156" text-anchor="middle" style="fill:#8e8b9a;font-size:10px;">HTTPS / JSON</text>
+
+          <!-- Request arrow -->
+          <line x1="140" y1="140" x2="220" y2="140" stroke="#ff3344" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+          <!-- Gateway -->
+          <rect x="220" y="80" width="160" height="120" rx="14" fill="rgba(255,51,68,0.12)" stroke="#ff3344" stroke-width="2"/>
+          <text class="chart-val" x="300" y="115" text-anchor="middle" style="fill:#ff3344;font-size:14px;font-weight:700;">.NET API Gateway</text>
+          <text class="chart-label" x="300" y="135" text-anchor="middle" style="fill:#ff8833;font-size:10px;">1. Rate Limiting</text>
+          <text class="chart-label" x="300" y="153" text-anchor="middle" style="fill:#ff8833;font-size:10px;">2. JWT Auth / Claims</text>
+          <text class="chart-label" x="300" y="171" text-anchor="middle" style="fill:#ff8833;font-size:10px;">3. Load Balancer Router</text>
+
+          <!-- Arrows to replicas -->
+          <path d="M 380 140 C 430 140, 440 60, 480 60" fill="none" stroke="#ff8833" stroke-width="2"/>
+          <path d="M 380 140 L 480 140" fill="none" stroke="#ff8833" stroke-width="2"/>
+          <path d="M 380 140 C 430 140, 440 220, 480 220" fill="none" stroke="#ff8833" stroke-width="2"/>
+
+          <!-- Backend Instances -->
+          <rect x="480" y="40" width="180" height="42" rx="8" fill="rgba(255,136,51,0.1)" stroke="#ff8833" stroke-width="1.5"/>
+          <text class="chart-val" x="570" y="65" text-anchor="middle" style="fill:#f4f3f6;font-size:11px;">Service Pod A (Port 5001)</text>
+
+          <rect x="480" y="119" width="180" height="42" rx="8" fill="rgba(255,136,51,0.1)" stroke="#ff8833" stroke-width="1.5"/>
+          <text class="chart-val" x="570" y="144" text-anchor="middle" style="fill:#f4f3f6;font-size:11px;">Service Pod B (Port 5002)</text>
+
+          <rect x="480" y="198" width="180" height="42" rx="8" fill="rgba(255,136,51,0.1)" stroke="#ff8833" stroke-width="1.5"/>
+          <text class="chart-val" x="570" y="223" text-anchor="middle" style="fill:#f4f3f6;font-size:11px;">Service Pod C (Port 5003)</text>
+        </svg>
+        <figcaption>YARP reverse proxy dynamically evaluating health check endpoints before routing traffic across worker replicas.</figcaption>
+      </figure>
+
+      <h2>Load Balancing Strategies: <span class="h2-accent">More Than Just Round-Robin</span></h2>
+      <p>A naive load balancer assumes every request costs the same CPU cycle. In real applications, fetching a cached profile takes 2ms, while compiling an analytical report or batch database query might hold a connection for 600ms. If a standard Round-Robin strategy sends heavy requests sequentially to the same pod, that pod suffocates while others sit idle.</p>
+
+      <p>In ASP.NET Core, we evaluate three primary balancing algorithms based on traffic profile:</p>
+      <ul>
+        <li><strong>RoundRobin:</strong> Alternates targets sequentially. Ideal for uniform, high-frequency read operations (e.g., product catalog browsing).</li>
+        <li><strong>LeastRequests:</strong> Inspects active in-flight request tallies and forwards incoming packets to the least busy instance. Essential for mixed workloads with uneven execution durations.</li>
+        <li><strong>PowerOfTwoChoices:</strong> Picks two random instances and routes to whichever has fewer active requests—providing near-optimal distribution with negligible lock contention.</li>
+      </ul>
+
+      <h2>Active Health Checks &amp; <span class="h2-accent">Automatic Failover</span></h2>
+      <p>A load balancer without health checking is a ticking time bomb. The moment a pod suffers an out-of-memory exception or database connection timeout, routing traffic to it results in instantaneous 502/503 errors for users.</p>
+
+      <p>Using <code>Microsoft.Extensions.Diagnostics.HealthChecks</code>, every microservice exposes a lightweight endpoint (e.g., <code>/healthz</code>) verifying database readiness, Redis cache responsiveness, and memory thresholds. The API Gateway polls this endpoint every 5 seconds. If a pod fails two consecutive probes, YARP evicts it from the active routing cluster without dropping a single user connection. Once the container restarts and passes verification, traffic gracefully ramps back up.</p>
+
+      <blockquote>The true metric of backend engineering isn't whether servers fail—it's whether the user ever notices when they do.</blockquote>
+
+      <h2>Real-World Implementation Takeaways</h2>
+      <p>Applying these patterns across desktop, web, and distributed backend projects taught me three critical operational rules:</p>
+      <ol>
+        <li><strong>Centralize Authentication, Decentralize Authorization:</strong> Validate JWT signatures, expiry, and blacklists at the Gateway level, then forward validated claims headers (like <code>X-User-Id</code> and <code>X-User-Role</code>) to downstream services so they never waste cycles repeating cryptographic checks.</li>
+        <li><strong>Enforce Strict Circuit Breakers:</strong> Wrap inter-service calls with <em>Polly</em> policies. If a downstream notification or distributor service begins timing out, the circuit breaker opens instantly, returning a fallback response rather than exhausting the connection pool.</li>
+        <li><strong>Stateless Compute, Stateful Cache:</strong> Never store user sessions in memory inside backend pods. Offload state to Redis or SQL Server, allowing any container to be terminated or spawned at will.</li>
+      </ol>
+
+      <p>Architecting systems this way turns chaotic, fragile networks into predictable, self-healing platforms capable of handling high throughput with confidence.</p>
+    </div>
+
+    <div class="article-foot">
+      <p>Interested in discussing distributed systems, microservices, or backend architecture? Let's connect.</p>
+      <a class="poster-btn" href="../index.html#contact"><i class="ti ti-send"></i> Get in touch</a>
+    </div>
+  </article>
+
+</body>
+</html>

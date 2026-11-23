@@ -124,8 +124,10 @@ document.addEventListener('DOMContentLoaded', () => {
     themeToggleBtn.addEventListener('click', toggleTheme);
   }
 
-  // The portfolio always opens in light mode; visitors can enable dark mode with the toggle.
-  if (themeIcon) themeIcon.className = 'ti ti-sun';
+  // Set initial icon based on current body theme class
+  if (themeIcon) {
+    themeIcon.className = document.body.classList.contains('light-theme') ? 'ti ti-sun' : 'ti ti-moon';
+  }
 
   // --- 4. Mobile Menu Toggler ---
   const mobileToggle = document.getElementById('mobile-menu-toggle');

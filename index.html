@@ -72,31 +72,41 @@
   <!-- Reading progress indicator -->
   <div class="scroll-progress" id="scroll-progress"></div>
 
-  <!-- --- High-End Glassmorphic Navigation Bar --- -->
-  <nav class="glass-panel">
-    <a href="#about" class="nav-logo" id="nav-logo-link">
+  <!-- Ambient Background Orbs for Crystal Glass Refraction -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+  </div>
+
+  <!-- --- High-End Crystal Glassmorphic Navigation Bar --- -->
+  <nav class="glass-panel nav-floating">
+    <a href="#about" class="nav-logo glass-panel-inner" id="nav-logo-link">
       <span class="nav-logo-text">Aiuohall<span>.</span></span>
     </a>
     
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="#about" class="active">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#beyond">Posters</a></li>
-      <li><a href="#blog">Blog</a></li>
-      <li><a href="#edu">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-menu-wrapper glass-panel-inner">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#beyond">Research</a></li>
+        <li><a href="#blog">Writing</a></li>
+        <li><a href="#edu">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
 
     <div class="nav-actions">
-      <div class="status-badge">
+      <div class="status-badge glass-panel-inner">
         <span class="status-dot"></span> Available
       </div>
-      <a class="social-btn nav-resume-btn" href="demo-resume.txt" download>
+      <a class="social-btn nav-resume-btn glass-panel-inner" href="source/final_Abu_Aiuohall_Md_Ratul_Resume.pdf" download>
         <i class="ti ti-download"></i> Resume
       </a>
-      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle cosmic theme">
-        <i class="ti ti-moon"></i>
+      <button class="theme-toggle-btn glass-panel-inner" id="theme-toggle" aria-label="Toggle cosmic theme">
+        <i class="ti ti-sun"></i>
       </button>
       <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
         <i class="ti ti-menu-2"></i>
@@ -110,7 +120,7 @@
     <!-- --- Section 1: Hero Section --- -->
     <section id="about" class="hero-grid">
       <div class="hero-content reveal-up active">
-        <div class="hero-pretitle">
+        <div class="hero-pretitle glass-panel-inner">
           <i class="ti ti-code"></i> Full-Stack &amp; Systems Developer
         </div>
         <h1 class="hero-title">Abu Aiuohall<br><span>Md Ratul</span></h1>
@@ -121,41 +131,22 @@
           <a class="social-btn primary" href="#contact">
             <i class="ti ti-send"></i> Contact Me
           </a>
-          <a class="social-btn" href="https://github.com/Aiuohall/" target="_blank" rel="noopener">
+          <a class="social-btn glass-panel-inner" href="https://github.com/Aiuohall/" target="_blank" rel="noopener">
             <i class="ti ti-brand-github"></i> GitHub
           </a>
-          <a class="social-btn" href="https://www.linkedin.com/in/aiuohall-ratul-537148267/" target="_blank" rel="noopener">
+          <a class="social-btn glass-panel-inner" href="https://www.linkedin.com/in/aiuohall-ratul-537148267/" target="_blank" rel="noopener">
             <i class="ti ti-brand-linkedin"></i> LinkedIn
           </a>
-          <a class="social-btn" href="https://www.instagram.com/aiuohall_ratul?igsh=MTNvamxydWs4d25obQ==" target="_blank" rel="noopener">
+          <a class="social-btn glass-panel-inner" href="https://www.instagram.com/aiuohall_ratul?igsh=MTNvamxydWs4d25obQ==" target="_blank" rel="noopener">
             <i class="ti ti-brand-instagram"></i> Instagram
           </a>
-          <a class="social-btn" href="https://www.facebook.com/share/1BQKL982qH/" target="_blank" rel="noopener">
+          <a class="social-btn glass-panel-inner" href="https://www.facebook.com/share/1BQKL982qH/" target="_blank" rel="noopener">
             <i class="ti ti-brand-facebook"></i> Facebook
           </a>
         </div>
-        
-        <!-- Floating Stats Grid -->
-        <div class="hero-stats">
-          <div class="stat-item glass-panel">
-            <span class="stat-num">07+</span>
-            <span class="stat-label">Languages</span>
-            <span class="stat-subtext">C++, Java, JS, TS, PHP, C#, SQL</span>
-          </div>
-          <div class="stat-item glass-panel">
-            <span class="stat-num">07</span>
-            <span class="stat-label">Projects</span>
-            <span class="stat-subtext">Coded, documented &amp; deployed</span>
-          </div>
-          <div class="stat-item glass-panel">
-            <span class="stat-num">04</span>
-            <span class="stat-label">Databases</span>
-            <span class="stat-subtext">Oracle, MySQL, MS SQL, Apache</span>
-          </div>
-        </div>
       </div>
       
-      <!-- Double Orbit Ring Portrait -->
+      <!-- Larger 3D Double Orbit Ring Portrait (Original Photo) -->
       <div class="hero-visual reveal-up active">
         <div class="hero-image-portal">
 
@@ -173,21 +164,21 @@
             <img src="inbound5070704838957855944.jpg"
                  alt="Portrait of Abu Aiuohall Md Ratul"
                  class="hero-portrait"
-                 width="290" height="290"
+                 width="370" height="370"
                  fetchpriority="high">
             <div class="hero-image-overlay"></div>
           </div>
 
           <!-- Floating badge chips -->
-          <div class="hero-floating-badge">
+          <div class="hero-floating-badge glass-panel-inner">
             <i class="ti ti-code"></i> Developer
           </div>
 
-          <div class="hero-floating-badge-2">
+          <div class="hero-floating-badge-2 glass-panel-inner">
             <i class="ti ti-device-gamepad-2"></i> Tech Enthusiast
           </div>
 
-          <div class="hero-floating-badge-3">
+          <div class="hero-floating-badge-3 glass-panel-inner">
             <i class="ti ti-building"></i> CS @ AIUB
           </div>
 
@@ -198,53 +189,152 @@
     <!-- --- Section 2: Skills Constellation --- -->
     <section id="skills">
       <div class="section-hdr reveal-up">
-        <span class="section-tagline">Network Architecture</span>
+        <span class="section-tagline">Architectural Capabilities</span>
         <h2 class="section-title">Technology Stack</h2>
       </div>
 
-      <div class="skills-container reveal-up">
-        <div class="skills-card glass-panel">
-          
-          <!-- 💡 HONESTY TIP: move tags between the two tiers to match YOUR real confidence.
-               Only keep skills under "Core Stack" that you could confidently discuss in an interview. -->
-
-          <div class="skills-group">
-            <div class="skills-group-title with-level">Core Stack <span class="skills-level strong">Production-ready</span></div>
-            <div class="tags-cloud">
-              <span class="skill-tag featured">C++</span>
-              <span class="skill-tag featured">Java</span>
-              <span class="skill-tag featured">C#</span>
-              <span class="skill-tag featured">PHP</span>
-              <span class="skill-tag featured">JavaScript</span>
-              <span class="skill-tag featured">SQL</span>
-              <span class="skill-tag featured">MySQL</span>
-              <span class="skill-tag featured">Oracle Database</span>
-              <span class="skill-tag featured">Microsoft SQL Server</span>
-              <span class="skill-tag">Object-Oriented Programming</span>
-              <span class="skill-tag">Data Structures &amp; Algorithms</span>
-              <span class="skill-tag">Problem Solving</span>
-              <span class="skill-tag">OpenGL</span>
-              <span class="skill-tag">GLUT</span>
-              <span class="skill-tag">Apache Server</span>
-              <span class="skill-tag">HTML5</span>
-              <span class="skill-tag">CSS3</span>
+      <div class="skills-grid-modular reveal-up">
+        
+        <!-- Category 1: Core Languages -->
+        <div class="skills-category-card glass-panel">
+          <div class="skills-cat-header">
+            <div class="skills-cat-icon icon-red">
+              <i class="ti ti-code"></i>
+            </div>
+            <div>
+              <h3 class="skills-cat-title">Core Languages</h3>
+              <span class="skills-cat-sub">Systems &amp; Scripting</span>
             </div>
           </div>
-
-          <div class="skills-group">
-            <div class="skills-group-title with-level">Familiar &amp; Exploring <span class="skills-level familiar">Learning</span></div>
-            <div class="tags-cloud">
-              <span class="skill-tag gold">TypeScript</span>
-              <span class="skill-tag gold">React</span>
-              <span class="skill-tag gold">Node.js</span>
-              <span class="skill-tag gold">Next.js</span>
-              <span class="skill-tag gold">Tailwind CSS</span>
-              <span class="skill-tag">Dynamic Programming</span>
-              <span class="skill-tag">Figma</span>
-            </div>
+          <div class="tags-cloud">
+            <span class="skill-tag featured">Python</span>
+            <span class="skill-tag featured">TypeScript</span>
+            <span class="skill-tag featured">JavaScript</span>
+            <span class="skill-tag featured">C#</span>
+            <span class="skill-tag featured">C++</span>
+            <span class="skill-tag featured">Java</span>
+            <span class="skill-tag featured">R</span>
+            <span class="skill-tag featured">SQL</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">OOP</span>
+            <span class="skill-tag">DSA</span>
           </div>
-
         </div>
+
+        <!-- Category 2: Backend Frameworks -->
+        <div class="skills-category-card glass-panel">
+          <div class="skills-cat-header">
+            <div class="skills-cat-icon icon-orange">
+              <i class="ti ti-server"></i>
+            </div>
+            <div>
+              <h3 class="skills-cat-title">Backend Frameworks</h3>
+              <span class="skills-cat-sub">APIs &amp; Microservices</span>
+            </div>
+          </div>
+          <div class="tags-cloud">
+            <span class="skill-tag featured">NestJS</span>
+            <span class="skill-tag featured">Node.js</span>
+            <span class="skill-tag featured">ASP.NET Core MVC</span>
+            <span class="skill-tag featured">Entity Framework Core</span>
+            <span class="skill-tag gold">TypeORM</span>
+            <span class="skill-tag gold">Prisma</span>
+            <span class="skill-tag">Express.js</span>
+            <span class="skill-tag">RESTful APIs</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Frontend Frameworks -->
+        <div class="skills-category-card glass-panel">
+          <div class="skills-cat-header">
+            <div class="skills-cat-icon icon-blue">
+              <i class="ti ti-device-laptop"></i>
+            </div>
+            <div>
+              <h3 class="skills-cat-title">Frontend Frameworks</h3>
+              <span class="skills-cat-sub">Modern Web &amp; Interfaces</span>
+            </div>
+          </div>
+          <div class="tags-cloud">
+            <span class="skill-tag featured">Next.js (App Router)</span>
+            <span class="skill-tag featured">React</span>
+            <span class="skill-tag featured">Tailwind CSS</span>
+            <span class="skill-tag gold">Vue.js</span>
+            <span class="skill-tag">Bootstrap</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Responsive Design</span>
+          </div>
+        </div>
+
+        <!-- Category 4: Databases -->
+        <div class="skills-category-card glass-panel">
+          <div class="skills-cat-header">
+            <div class="skills-cat-icon icon-green">
+              <i class="ti ti-database"></i>
+            </div>
+            <div>
+              <h3 class="skills-cat-title">Databases</h3>
+              <span class="skills-cat-sub">Relational &amp; Document Stores</span>
+            </div>
+          </div>
+          <div class="tags-cloud">
+            <span class="skill-tag featured">PostgreSQL</span>
+            <span class="skill-tag featured">MySQL</span>
+            <span class="skill-tag featured">MongoDB</span>
+            <span class="skill-tag featured">SQL Server</span>
+            <span class="skill-tag">Oracle Database</span>
+            <span class="skill-tag">Database Indexing</span>
+            <span class="skill-tag">Schema Design</span>
+          </div>
+        </div>
+
+        <!-- Category 5: Machine Learning -->
+        <div class="skills-category-card glass-panel">
+          <div class="skills-cat-header">
+            <div class="skills-cat-icon icon-purple">
+              <i class="ti ti-brain"></i>
+            </div>
+            <div>
+              <h3 class="skills-cat-title">Machine Learning</h3>
+              <span class="skills-cat-sub">Modeling &amp; Explainability</span>
+            </div>
+          </div>
+          <div class="tags-cloud">
+            <span class="skill-tag featured">scikit-learn</span>
+            <span class="skill-tag featured">TF-IDF</span>
+            <span class="skill-tag featured">CNN</span>
+            <span class="skill-tag featured">ConvLSTM</span>
+            <span class="skill-tag featured">SHAP</span>
+            <span class="skill-tag featured">LIME</span>
+            <span class="skill-tag gold">tidyverse</span>
+            <span class="skill-tag">Model Benchmarking</span>
+          </div>
+        </div>
+
+        <!-- Category 6: Tools & Platforms -->
+        <div class="skills-category-card glass-panel">
+          <div class="skills-cat-header">
+            <div class="skills-cat-icon icon-cyan">
+              <i class="ti ti-tools"></i>
+            </div>
+            <div>
+              <h3 class="skills-cat-title">Tools &amp; Platforms</h3>
+              <span class="skills-cat-sub">DevOps &amp; Development</span>
+            </div>
+          </div>
+          <div class="tags-cloud">
+            <span class="skill-tag featured">Git / GitHub</span>
+            <span class="skill-tag featured">Postman</span>
+            <span class="skill-tag featured">Google Colab</span>
+            <span class="skill-tag featured">Visual Studio</span>
+            <span class="skill-tag gold">Arduino IDE</span>
+            <span class="skill-tag gold">SwaggerUI</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">OpenGL / GLUT</span>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -328,15 +418,10 @@
           </div>
         </div>
 
-        <!-- Project 3 — Supershop (no GitHub repo) -->
+        <!-- Project 3 — Supershop Management System -->
         <div class="project-card glass-panel reveal-up" id="proj-03">
-          <!-- 📸 Add a screenshot: replace the placeholder below with
-               <img src="screenshots/supershop.png" alt="Supershop Management System screenshot"> -->
           <div class="project-thumb">
-            <div class="project-thumb-placeholder">
-              <i class="ti ti-photo"></i>
-              <span>Screenshot coming soon</span>
-            </div>
+            <img src="screenshots/supershop.png" alt="Supershop Retail Management &amp; Inventory Billing System" loading="lazy">
           </div>
           <div class="project-card-top">
             <span class="project-num">PRJ — 003</span>
@@ -344,15 +429,13 @@
           </div>
           <div>
             <h3 class="project-title">Supershop Management System</h3>
-            <p class="project-desc">A complete retail inventory and billing system engineered with clean object-oriented architecture in Java for real-world shop management.</p>
-          </div>
-          <!-- 🔗 Add your live URL: set href to the live link and remove "disabled" -->
-          <div class="project-links">
-            <a class="project-link-btn live disabled" href="#" aria-disabled="true"><i class="ti ti-external-link"></i> Live Site</a>
+            <p class="project-desc">A complete retail inventory, cashier billing, and store management system engineered with clean object-oriented architecture in Java — featuring stock tracking, automated receipt generation, transaction logging, and cashier authentication.</p>
           </div>
           <div class="project-tags">
             <span class="proj-tech-tag">Java</span>
             <span class="proj-tech-tag">OOP</span>
+            <span class="proj-tech-tag">Retail ERP</span>
+            <span class="proj-tech-tag">Inventory Management</span>
           </div>
         </div>
 
@@ -536,7 +619,7 @@
       <!-- Featured Research Paper — SMS Spam Detection -->
       <article class="research-card glass-panel reveal-up">
         <a class="research-thumb" href="posters/IEEE_SMS_Spam_Detection_FINAL.pdf" target="_blank" rel="noopener" aria-label="Read the IEEE SMS Spam Detection research paper (PDF)">
-          <img src="screenshots/sms-spam-research.svg" alt="Cover for the IEEE SMS Spam Detection research paper" loading="lazy">
+          <img src="screenshots/sms-spam-paper.jpg" alt="First page of the IEEE SMS Spam Detection research paper" loading="lazy">
           <span class="poster-open"><i class="ti ti-eye"></i> Read Paper</span>
         </a>
         <div class="research-body">
@@ -677,6 +760,33 @@
               <span class="blog-read-time"><i class="ti ti-clock"></i> 7 min read</span>
             </div>
             <a class="blog-readmore" href="blog/dsa-distributed.html">Read full story <i class="ti ti-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Blog 4 — .NET Architecture, Load Balancing & API Gateway -->
+        <article class="blog-card glass-panel reveal-up" id="blog-04">
+          <div class="blog-visual bv-purple">
+            <span class="blog-num">04</span>
+            <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="25" y="45" width="85" height="45" rx="8" fill="rgba(255,51,68,0.2)" stroke="#ff3344" stroke-width="2"></rect>
+              <line x1="110" y1="67" x2="190" y2="35" stroke="#ff8833" stroke-width="2.5" stroke-dasharray="5 3"></line>
+              <line x1="110" y1="67" x2="190" y2="80" stroke="#ff8833" stroke-width="2.5"></line>
+              <line x1="110" y1="67" x2="190" y2="125" stroke="#ff8833" stroke-width="2.5" stroke-dasharray="5 3"></line>
+              <rect x="190" y="15" width="95" height="36" rx="6" fill="rgba(255,136,51,0.18)" stroke="#ff8833" stroke-width="1.8"></rect>
+              <rect x="190" y="62" width="95" height="36" rx="6" fill="rgba(255,136,51,0.18)" stroke="#ff8833" stroke-width="1.8"></rect>
+              <rect x="190" y="108" width="95" height="36" rx="6" fill="rgba(255,136,51,0.18)" stroke="#ff8833" stroke-width="1.8"></rect>
+              <circle cx="340" cy="80" r="28" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"></circle>
+            </svg>
+          </div>
+          <div class="blog-content">
+            <span class="blog-category cat-red">Distributed Systems · .NET</span>
+            <h3 class="blog-title">Architecting High-Throughput .NET Backends: API Gateways, Load Balancing &amp; Zero-Downtime Resilience</h3>
+            <p class="blog-excerpt">Monoliths hit walls; uncoordinated microservices create chaos. Here is how implementing YARP reverse proxies, active health check load balancing, and Polly circuit breakers in ASP.NET Core keeps backend systems scalable and fault-tolerant.</p>
+            <div class="blog-meta">
+              <span class="blog-date">Nov 2026</span>
+              <span class="blog-read-time"><i class="ti ti-clock"></i> 9 min read</span>
+            </div>
+            <a class="blog-readmore" href="blog/dotnet-api-gateway-loadbalancer.html">Read full story <i class="ti ti-arrow-right"></i></a>
           </div>
         </article>
 

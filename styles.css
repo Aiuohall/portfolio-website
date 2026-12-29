@@ -1995,24 +1995,6 @@ body.light-theme .project-thumb::after {
   margin: 0;
 }
 
-.bv-red { background: linear-gradient(135deg, rgba(255, 70, 80, 0.18), rgba(255, 70, 80, 0.03)); }
-.bv-red svg rect { fill: #ff5b6a; opacity: 0.85; }
-.bv-red .blog-num { color: #ff7783; }
-
-.bv-gold { background: linear-gradient(135deg, rgba(255, 180, 80, 0.18), rgba(255, 180, 80, 0.03)); }
-.bv-gold .bv-line { fill: none; stroke: #ffb44d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.bv-gold .bv-area { fill: rgba(255, 180, 77, 0.18); stroke: none; }
-.bv-gold .blog-num { color: #ffc36b; }
-
-.bv-blue { background: linear-gradient(135deg, rgba(80, 140, 255, 0.18), rgba(80, 140, 255, 0.03)); }
-.bv-blue .bv-curve { fill: none; stroke: #5b8cff; stroke-width: 3; stroke-linecap: round; }
-.bv-blue .bv-curve-2 { stroke: #9db8ff; opacity: 0.7; }
-.bv-blue .bv-axis { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; }
-.bv-blue .blog-num { color: #82a6ff; }
-
-.bv-purple { background: linear-gradient(135deg, rgba(168, 120, 250, 0.2), rgba(255, 51, 68, 0.08)); }
-.bv-purple .blog-num { color: #c694fb; }
-
 .blog-content {
   padding: 1.5rem 1.6rem 1.6rem;
   display: flex;

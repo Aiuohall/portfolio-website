@@ -109,11 +109,24 @@
       <p>Version 0.6.0 added voice calls inside the app, so a driver and a mechanic can talk without seeing each other's phone number. The calls use Agora, which includes native code. That had two effects. I could no longer deliver the feature as an over-the-air update, so everyone needs to install a new APK. And the app stopped opening in Expo Go, because <a href="https://docs.expo.dev/develop/development-builds/faq/">Expo Go only contains the native libraries it was shipped with</a>.</p>
       <p>The import at the top of the file was enough to break it, even if nobody made a call. Now the library loads only when a call starts, and Expo Go hides the call button.</p>
 
+      <h2>Docker had <span class="h2-accent">its own lessons</span></h2>
+      <p>I started using Docker Desktop on the same day as the first commit. Mistri needs PostgreSQL with the PostGIS extension, and I didn't want to install and match those by hand on Windows. A short Compose file now does it: one <code>docker compose up -d postgres</code> gives me the database, with PostGIS switched on and my data kept in a volume between restarts. It took a few problems to get comfortable with it:</p>
+      <ul>
+        <li><strong>The port was taken.</strong> Another PostgreSQL on my PC already owned port 5432. Inside the container the database still uses 5432, but on my machine Mistri connects to 5433. They are two separate numbers, and the Compose file maps one to the other.</li>
+        <li><strong>"Failed to connect to the docker API."</strong> It looks like something is badly broken. Usually it meant Docker Desktop wasn't open. The <code>docker</code> command needs that engine running behind it.</li>
+        <li><strong>The database was open to my network.</strong> I had published the port as <code>5433:5432</code>, which listens on every network interface, and the password was the default one. Adding <code>127.0.0.1:</code> in front limits it to my own computer.</li>
+        <li><strong>The automated tests could not download the image.</strong> GitHub's test runs began failing to sign in to Docker Hub, so I pointed them at Google's mirror of the same image.</li>
+        <li><strong>The versions did not match.</strong> My container ran PostgreSQL 16 and the hosted database runs 17. <code>pg_dump</code> refuses to back up a server newer than itself, so the practice restore had to move to a PostgreSQL 17 image.</li>
+        <li><strong>Memory ran out before patience did.</strong> My PC has 8 GB. With Docker open and several test jobs running together, tests failed on five-second timeouts although the code was fine. I now run fewer at once and stop the container when I don't need it.</li>
+      </ul>
+      <p>I would still choose it again. I can create a test database, run new migrations on it and throw it away, all before anything touches the hosted one.</p>
+
       <h2>What I <span class="h2-accent">would do earlier</span></h2>
       <ul>
         <li><strong>Install a release build in the first week.</strong> Startup crashes are easier to trace when the app is still small.</li>
         <li><strong>Test the boring situations.</strong> A parked phone, a muted phone and a sleeping server caused more trouble than any complicated screen.</li>
         <li><strong>Read rules together.</strong> The 50-metre rule and the 15-minute rule were both reasonable. The bug was in the combination.</li>
+        <li><strong>Match the database version.</strong> The one on my PC should be the same as the one in production.</li>
         <li><strong>Choose server regions on day one.</strong> Moving later means a new address and an app update for everyone.</li>
       </ul>
 

@@ -111,10 +111,10 @@ body .proj-tech-tag, body.light-theme .proj-tech-tag, body.light-theme .proj-tec
 }
 .contact-icon, body .contact-info-card i { color: var(--text-muted); }
 
-/* ---- Skills: six glass panels of keys. Panels and project cards lean a little with the mouse (app.js) ---- */
+/* ---- Skills: six glass panels of keys. Panels and cards lean a little with the mouse (app.js) ---- */
 .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .bank { padding: 24px 24px 32px; }
-.bank, .project-card { transition: transform 200ms var(--ease); }
+.bank, .project-card, .research-card, .poster-card, .blog-card { transition: transform 200ms var(--ease); }
 .bank ul { transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 10px)); transition: transform 200ms var(--ease); }
 .bank h3 { margin: 0 0 12px; font-family: var(--font-body); font-size: 15px; line-height: 20px; font-weight: 500; color: var(--text); }
 .bank ul { display: flex; flex-wrap: wrap; gap: 15px 8px; margin: 0; padding: 0; list-style: none; }

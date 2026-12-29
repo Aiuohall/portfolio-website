@@ -3,9 +3,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // --- 1. Panels and project cards lean a little with the mouse ---
+  // --- 1. Panels and cards lean a little with the mouse ---
   if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-    document.querySelectorAll('.bank, .project-card').forEach(card => {
+    document.querySelectorAll('.bank, .project-card, .research-card, .poster-card, .blog-card').forEach(card => {
       const maxTilt = card.matches('.bank') ? 12 : 7;
       let frame = 0;
       card.addEventListener('mousemove', (e) => {

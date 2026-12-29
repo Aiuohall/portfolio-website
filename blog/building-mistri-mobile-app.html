@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building the Mistri Mobile App — Abu Aiuohall Md Ratul</title>
+  <meta name="description" content="The problems I hit building Mistri, a roadside assistance app for Bangladesh: release-build crashes, parked phones vanishing from the map, silent alerts and lessons from Docker.">
+  <meta name="theme-color" content="#e6ebf1">
+  <link rel="canonical" href="https://aiuohall.dev/blog/building-mistri-mobile-app.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aiuohall.dev/blog/building-mistri-mobile-app.html">
+  <meta property="og:title" content="What Went Wrong While I Built a Mobile App">
+  <meta property="og:description" content="The problems I hit building Mistri, a roadside assistance app for Bangladesh: release-build crashes, parked phones vanishing from the map, silent alerts and lessons from Docker.">
+  <meta property="og:image" content="https://aiuohall.dev/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../depth.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body class="light-theme">
+  <script>try { if (localStorage.getItem('portfolio-theme') === 'dark') document.body.classList.remove('light-theme'); } catch (e) {}</script>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="article-topbar">
+    <a class="back-home" href="../index.html#blog"><i class="ti ti-arrow-left"></i> Back to portfolio</a>
+    <a class="nav-logo-text" href="../index.html">Aiuohall<span>.</span></a>
+    <button class="theme-toggle-btn" id="theme-toggle" aria-label="Switch between light and dark"><i class="ti ti-sun"></i></button>
+  </div>
+
+  <article class="article-wrap glass-panel">
+    <span class="article-cat cat-blue"><i class="ti ti-device-mobile"></i> Mobile Development</span>
+    <h1 class="article-title">What Went Wrong While I Built a Mobile App for Stranded Drivers</h1>
+    <div class="article-meta">
+      <span><i class="ti ti-calendar"></i> December 2026</span>
+      <span><i class="ti ti-clock"></i> 7 min read</span>
+      <span><i class="ti ti-user"></i> Abu Aiuohall Md Ratul</span>
+    </div>
+
+    <div class="article-cover">
+      <svg class="scene" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon class="sh" points="376.2,115.5 463.5,165.9 430.8,184.8 343.5,134.4"/><g class="k-b"><polygon class="l" points="354.4,94.5 430.8,138.6 430.8,174.3 354.4,130.2"/><polygon class="r" points="430.8,138.6 463.5,119.7 463.5,155.4 430.8,174.3"/><polygon class="t" points="387.1,75.6 463.5,119.7 430.8,138.6 354.4,94.5"/></g><polygon class="slot" points="359.8,101.9 362.8,103.5 362.8,130.8 359.8,129.2"/><polygon class="slot" points="367.5,106.3 370.4,107.9 370.4,135.2 367.5,133.6"/><polygon class="slot" points="375.1,110.7 378,112.4 378,139.7 375.1,138"/><polygon class="slot" points="382.8,115.1 385.7,116.8 385.7,144.1 382.8,142.4"/><polygon class="slot" points="390.4,119.5 393.3,121.2 393.3,148.5 390.4,146.8"/><polygon class="slot" points="398,123.9 400.9,125.6 400.9,152.9 398,151.2"/><polygon class="slot" points="405.7,128.3 408.6,130 408.6,157.3 405.7,155.6"/><polygon class="slot" points="413.3,132.7 416.2,134.4 416.2,161.7 413.3,160"/><polygon class="slot" points="421,137.1 423.9,138.8 423.9,166.1 421,164.4"/><polygon class="slot" points="448,132.8 459,126.5 459,153.8 448,160.1"/><polygon class="slot" points="435.3,140.2 446.2,133.9 446.2,161.2 435.3,167.5"/><g class="k-r"><polygon class="l" points="354.4,57.8 430.8,101.9 430.8,137.6 354.4,93.5"/><polygon class="r" points="430.8,101.9 463.5,83 463.5,118.7 430.8,137.6"/><polygon class="t" points="387.1,38.8 463.5,83 430.8,101.9 354.4,57.8"/></g><polygon class="slot" points="359.8,65.1 362.8,66.8 362.8,94.1 359.8,92.4"/><polygon class="slot" points="367.5,69.5 370.4,71.2 370.4,98.5 367.5,96.8"/><polygon class="slot" points="375.1,73.9 378,75.6 378,102.9 375.1,101.2"/><polygon class="slot" points="382.8,78.3 385.7,80 385.7,107.3 382.8,105.6"/><polygon class="slot" points="390.4,82.7 393.3,84.4 393.3,111.7 390.4,110"/><polygon class="slot" points="398,87.2 400.9,88.8 400.9,116.1 398,114.5"/><polygon class="slot" points="405.7,91.6 408.6,93.2 408.6,120.5 405.7,118.9"/><polygon class="slot" points="413.3,96 416.2,97.7 416.2,125 413.3,123.3"/><polygon class="slot" points="421,100.4 423.9,102.1 423.9,129.4 421,127.7"/><polygon class="slot" points="448,96.1 459,89.8 459,117.1 448,123.4"/><polygon class="slot" points="435.3,103.4 446.2,97.1 446.2,124.4 435.3,130.7"/><polygon class="sh" points="463.5,165.9 550.8,216.3 518.1,235.2 430.8,184.8"/><g class="k-w"><polygon class="l" points="441.7,144.9 518.1,189 518.1,224.7 441.7,180.6"/><polygon class="r" points="518.1,189 550.8,170.1 550.8,205.8 518.1,224.7"/><polygon class="t" points="474.4,126 550.8,170.1 518.1,189 441.7,144.9"/></g><polygon class="slot" points="447.1,152.3 450,153.9 450,181.2 447.1,179.6"/><polygon class="slot" points="454.8,156.7 457.7,158.3 457.7,185.6 454.8,184"/><polygon class="slot" points="462.4,161.1 465.3,162.8 465.3,190.1 462.4,188.4"/><polygon class="slot" points="470.1,165.5 473,167.2 473,194.5 470.1,192.8"/><polygon class="slot" points="477.7,169.9 480.6,171.6 480.6,198.9 477.7,197.2"/><polygon class="slot" points="485.3,174.3 488.2,176 488.2,203.3 485.3,201.6"/><polygon class="slot" points="493,178.7 495.9,180.4 495.9,207.7 493,206"/><polygon class="slot" points="500.6,183.1 503.5,184.8 503.5,212.1 500.6,210.4"/><polygon class="slot" points="508.2,187.5 511.2,189.2 511.2,216.5 508.2,214.8"/><polygon class="slot" points="535.3,183.2 546.3,176.9 546.3,204.2 535.3,210.5"/><polygon class="slot" points="522.6,190.6 533.5,184.3 533.5,211.6 522.6,217.9"/><polygon class="sh" points="208.9,121.8 456.2,264.6 328.9,338.1 81.6,195.3"/><g class="k-n"><polygon class="l" points="103.4,172.2 328.9,302.4 328.9,317.1 103.4,186.9"/><polygon class="r" points="328.9,302.4 456.2,228.9 456.2,243.6 328.9,317.1"/><polygon class="t" points="230.7,98.7 456.2,228.9 328.9,302.4 103.4,172.2"/></g><polygon class="land" points="230.7,105 443.5,227.8 328.9,294 116.2,171.2"/><polygon class="water" points="148,152.8 190.7,183.8 204.4,222.1 116.2,171.2"/><polygon class="park" points="378.9,190.6 424.4,216.8 389.9,236.8 344.4,210.5"/><polygon class="park" points="236.2,172.2 270.7,192.2 250.7,203.7 216.2,183.8"/><polygon class="road" points="191.6,127.6 404.4,250.4 396.8,254.8 184,132"/><polygon class="road" points="151.6,150.7 364.4,273.5 358.9,276.7 146.2,153.8"/><polygon class="road" points="278.9,132.8 286.6,137.2 172,203.4 164.3,199"/><polygon class="road" points="360.8,180.1 368.4,184.5 253.8,250.6 246.2,246.2"/><polygon class="road" points="417.1,212.6 422.6,215.8 308,281.9 302.6,278.8"/><g class="k-w"><polygon class="l" points="216.2,108.1 239.8,121.8 239.8,140.7 216.2,127"/><polygon class="r" points="239.8,121.8 258,111.3 258,130.2 239.8,140.7"/><polygon class="t" points="234.4,97.6 258,111.3 239.8,121.8 216.2,108.1"/></g><g class="k-w"><polygon class="l" points="267.1,129.1 288.9,141.8 288.9,173.3 267.1,160.6"/><polygon class="r" points="288.9,141.8 310.7,129.1 310.7,160.6 288.9,173.3"/><polygon class="t" points="288.9,116.5 310.7,129.1 288.9,141.8 267.1,129.1"/></g><g class="k-w"><polygon class="l" points="298,161.7 319.8,174.3 319.8,191.1 298,178.5"/><polygon class="r" points="319.8,174.3 341.7,161.7 341.7,178.5 319.8,191.1"/><polygon class="t" points="319.8,149.1 341.7,161.7 319.8,174.3 298,161.7"/></g><g class="k-w"><polygon class="l" points="259.8,183.8 279.8,195.3 279.8,216.3 259.8,204.8"/><polygon class="r" points="279.8,195.3 298,184.8 298,205.8 279.8,216.3"/><polygon class="t" points="278,173.3 298,184.8 279.8,195.3 259.8,183.8"/></g><g class="k-w"><polygon class="l" points="308.9,216.3 332.6,229.9 332.6,244.6 308.9,231"/><polygon class="r" points="332.6,229.9 348.9,220.5 348.9,235.2 332.6,244.6"/><polygon class="t" points="325.3,206.8 348.9,220.5 332.6,229.9 308.9,216.3"/></g><path class="route" d="M203.4,138.6 L321.7,206.9 L282.6,229.4 L338,261.4"/><g class="mv" style="offset-path:path('M203.4 138.6 L321.7 206.9 L282.6 229.4 L338 261.4');animation-duration:7s;animation-delay:0s"><g class="k-r"><polygon class="l" points="-6.9,-4 0,0 0,8 -6.9,4"/><polygon class="r" points="0,0 6.9,-4 6.9,4 0,8"/><polygon class="t" points="0,-8 6.9,-4 0,0 -6.9,-4"/></g></g><g class="k-w"><polygon class="l" points="190.7,192.2 212.5,204.8 212.5,219.4 190.7,206.8"/><polygon class="r" points="212.5,204.8 230.7,194.3 230.7,208.9 212.5,219.4"/><polygon class="t" points="208.9,181.7 230.7,194.3 212.5,204.8 190.7,192.2"/></g><g class="k-w"><polygon class="l" points="223.5,200.6 243.5,212.1 243.5,237.3 223.5,225.8"/><polygon class="r" points="243.5,212.1 261.6,201.6 261.6,226.8 243.5,237.3"/><polygon class="t" points="241.6,190.1 261.6,201.6 243.5,212.1 223.5,200.6"/></g><g class="k-w"><polygon class="l" points="268.9,235.2 296.2,250.9 296.2,267.8 268.9,252"/><polygon class="r" points="296.2,250.9 314.4,240.4 314.4,257.3 296.2,267.8"/><polygon class="t" points="287.1,224.7 314.4,240.4 296.2,250.9 268.9,235.2"/></g><g class="pin pin-n" transform="translate(203.4 138.6)"><ellipse class="sh2" cx="0" cy="0" rx="10" ry="5"/><g class="bob"><path d="M0,-2 C-7,-16 -21,-24 -21,-39 a21,21 0 0 1 42,0 C21,-24 7,-16 0,-2 z"/><circle cx="0" cy="-39" r="14.5"/><path class="ic" d="M-6,-33 l7,-7 M1,-40 a4.500,4.500 0 0 1 5.500,-5.500 l-2.500,2.500 1,2 2,1 2.500,-2.500 a4.500,4.500 0 0 1 -5.500,5.500"/></g></g><g class="pin pin-r" transform="translate(338 261.4)"><ellipse class="sh2" cx="0" cy="0" rx="10" ry="5"/><g class="bob"><path d="M0,-2 C-7,-16 -21,-24 -21,-39 a21,21 0 0 1 42,0 C21,-24 7,-16 0,-2 z"/><circle cx="0" cy="-39" r="14.5"/><path class="ic" d="M-8,-36 v-4 l2.5,-5 h11 l2.5,5 v4 z M-5,-35.500 v2 M5,-35.500 v2 M-8,-40 h16"/></g></g></svg>
+    </div>
+
+    <div class="article-body">
+      <p class="lead">Mistri (মিস্ত্রি) is an app I am building for drivers in Bangladesh whose vehicle has broken down. It finds a verified mechanic nearby and shows them coming on a map. I made the first commit on 18 November 2026, and version 0.6.0 came out on 29 December. Most of what I learned in between came from things that broke.</p>
+
+      <p>The app is written in React Native with Expo. Behind it are a NestJS API, a PostgreSQL database with PostGIS for the location searches, and a Next.js console for staff. I had built web apps before, so I expected the screens to take most of the effort. The harder problems came from the phone itself: what Android allows, what it stops, and what it does without telling you.</p>
+
+      <h2>The installed app <span class="h2-accent">crashed on startup</span></h2>
+      <p>The first Android builds crashed when they opened. A release build differs from a development session in several ways at once, so there was no single suspect. I fixed every weak point I could find:</p>
+      <ul>
+        <li><strong>The map key.</strong> Google Maps on Android needs an API key built into the app. The app now checks for one, and if it is missing it shows the mechanics as a plain list where the map would be.</li>
+        <li><strong>Code shrinking.</strong> Android's R8 tool removes code it believes is unused, and some libraries load classes in ways it cannot see. I turned shrinking off for release builds and added rules to protect those classes.</li>
+        <li><strong>Startup work.</strong> The background location task was registered as the app loaded, so an error there could stop everything. That error is now caught.</li>
+        <li><strong>The monorepo.</strong> The app, API and console share one repository, so the Metro bundler had to be told where to find the shared packages.</li>
+      </ul>
+      <p>I also added an error screen with a "Try again" button, because an app that closes by itself tells you nothing. Since then I have treated the installed APK as the real app and the development version as a convenience.</p>
+
+      <h2>Parked mechanics <span class="h2-accent">disappeared</span></h2>
+      <p>This is my favourite bug, because every part of it was working as designed. To save battery and data, I asked the phone for a new location only after it had moved 50 metres. The API had the same rule and refused smaller movements. Separately, the search ignored any location older than 15 minutes, so drivers would not be matched with someone who had left.</p>
+      <p>Each rule makes sense alone. Now picture a mechanic sitting in the garage, waiting for work. They don't move, so the phone sends nothing. After 15 minutes the search decides they are gone. The most available mechanic in the area becomes invisible.</p>
+
+      <figure class="article-fig">
+        <div class="fig-title">A mechanic waiting in one place, before and after the fix</div>
+        <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before the fix, a parked mechanic sent one location and left the search after 15 minutes. After the fix, the phone checks in about every two minutes and the mechanic stays visible.">
+          <text class="chart-label" x="20" y="72">Before</text>
+          <line x1="100" y1="67" x2="370" y2="67" stroke="#5b8cff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="370" y1="67" x2="660" y2="67" stroke="#9aa0aa" stroke-width="2" stroke-dasharray="5 7"/>
+          <circle cx="100" cy="67" r="7" fill="#5b8cff"/>
+          <text class="chart-label" x="100" y="42">last update</text>
+          <text class="chart-label" x="515" y="42" text-anchor="middle">missing from search</text>
+
+          <text class="chart-label" x="20" y="152">After</text>
+          <line x1="100" y1="147" x2="660" y2="147" stroke="#5b8cff" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#5b8cff">
+            <circle cx="100" cy="147" r="7"/><circle cx="136" cy="147" r="7"/><circle cx="172" cy="147" r="7"/><circle cx="208" cy="147" r="7"/>
+            <circle cx="244" cy="147" r="7"/><circle cx="280" cy="147" r="7"/><circle cx="316" cy="147" r="7"/><circle cx="352" cy="147" r="7"/>
+            <circle cx="388" cy="147" r="7"/><circle cx="424" cy="147" r="7"/><circle cx="460" cy="147" r="7"/><circle cx="496" cy="147" r="7"/>
+            <circle cx="532" cy="147" r="7"/><circle cx="568" cy="147" r="7"/><circle cx="604" cy="147" r="7"/><circle cx="640" cy="147" r="7"/>
+          </g>
+          <text class="chart-label" x="100" y="122">a check-in about every 2 minutes</text>
+
+          <line class="chart-axis" x1="100" y1="200" x2="660" y2="200"/>
+          <line class="chart-axis" x1="100" y1="195" x2="100" y2="205"/>
+          <line class="chart-axis" x1="370" y1="195" x2="370" y2="205"/>
+          <line class="chart-axis" x1="640" y1="195" x2="640" y2="205"/>
+          <text class="chart-label" x="100" y="226" text-anchor="middle">0 min</text>
+          <text class="chart-label" x="370" y="226" text-anchor="middle">15 min</text>
+          <text class="chart-label" x="640" y="226" text-anchor="middle">30 min</text>
+        </svg>
+        <figcaption>The search drops any location older than 15 minutes, so silence looked the same as leaving.</figcaption>
+      </figure>
+
+      <p>The fix had to happen on both sides. I set the phone's distance filter to zero and let my own code decide when an update is worth sending. The API now accepts an update from the same spot after 90 seconds. If I had changed only the app, the server would have kept refusing the updates.</p>
+      <p>Nearby, I found a quieter bug. The location was being saved correctly, but the API then returned an error. TypeORM gives back a different shape of result for an <code>UPDATE</code> than for a <code>SELECT</code>, and my code read it as if they were the same.</p>
+
+      <h2>An alert <span class="h2-accent">nobody could hear</span></h2>
+      <p>A new job alert is useless if the mechanic doesn't notice it. Mine played as ordinary media sound, so if someone had turned their media volume down, the job arrived in silence. On Android, the alert now goes through a notification channel marked as an alarm, which uses the alarm volume. If that channel is blocked, the app falls back to playing the sound itself.</p>
+      <p>Push notifications had a similar trap. On Android they depend on Firebase credentials, and my code treated a missing push token as total failure. One missing setup step switched off every alert, including the local ones that don't need Firebase at all. I separated the two, so local alerts work as soon as the user gives permission.</p>
+
+      <h2>The server <span class="h2-accent">was asleep</span></h2>
+      <p>I host the API on Render's free plan. It <a href="https://render.com/docs/free">shuts down after 15 minutes without traffic and takes up to a minute to start again</a>. My app gave up on a request after 15 seconds. The first person to open it after a quiet period could get an error from a server that was only waking up.</p>
+      <p>The app now sends a small wake-up request early, waits longer, and tries again when reading data fails. It does not automatically repeat requests that change something, because sending "I need a mechanic" twice is worse than showing an error.</p>
+      <p>Distance was the other cost. My database is in Tokyo and my API is in Oregon, so every query crosses the Pacific, and opening a new connection takes about a second. Keeping connections open and making fewer queries per page helped. Moving the API closer to its users is still on my list.</p>
+
+      <h2>Calls did not <span class="h2-accent">fit everywhere</span></h2>
+      <p>Version 0.6.0 added voice calls inside the app, so a driver and a mechanic can talk without seeing each other's phone number. The calls use Agora, which includes native code. That had two effects. I could no longer deliver the feature as an over-the-air update, so everyone needs to install a new APK. And the app stopped opening in Expo Go, because <a href="https://docs.expo.dev/develop/development-builds/faq/">Expo Go only contains the native libraries it was shipped with</a>.</p>
+      <p>The import at the top of the file was enough to break it, even if nobody made a call. Now the library loads only when a call starts, and Expo Go hides the call button.</p>
+
+      <h2>What I <span class="h2-accent">would do earlier</span></h2>
+      <ul>
+        <li><strong>Install a release build in the first week.</strong> Startup crashes are easier to trace when the app is still small.</li>
+        <li><strong>Test the boring situations.</strong> A parked phone, a muted phone and a sleeping server caused more trouble than any complicated screen.</li>
+        <li><strong>Read rules together.</strong> The 50-metre rule and the 15-minute rule were both reasonable. The bug was in the combination.</li>
+        <li><strong>Choose server regions on day one.</strong> Moving later means a new address and an app update for everyone.</li>
+      </ul>
+
+      <h2>What is <span class="h2-accent">still open</span></h2>
+      <p>Mistri is not finished. I still have to test calls between two real phones and location sharing with the screen locked for a long time. Calls on iPhone need an Apple Developer account and a separate build. After that, I want to try the app with a small group of motorcycle riders in one part of Dhaka, where I expect to find the next set of problems.</p>
+      <p>You can see the app at <a href="https://mistri.aiuohall.dev/">mistri.aiuohall.dev</a>.</p>
+    </div>
+
+    <div class="article-foot">
+      <p>Thanks for reading. If you are building something similar, or repair vehicles in Dhaka and want to try Mistri, I'd like to hear from you.</p>
+      <a class="poster-btn" href="../index.html#contact"><i class="ti ti-send"></i> Get in touch</a>
+    </div>
+  </article>
+
+  <script src="../app.js"></script>
+</body>
+</html>

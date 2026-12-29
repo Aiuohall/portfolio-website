@@ -3,41 +3,30 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // --- 1. Custom 3D Card Tilt Dynamics (Performance Optimized) ---
-  const cards = document.querySelectorAll('.project-card');
-
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left; // Mouse x relative to card
-      const y = e.clientY - rect.top;  // Mouse y relative to card
-
-      // Store mouse coordinates in CSS variables for dynamic specular reflection
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-
-      // Normalization calculations (Range: -0.5 to 0.5)
-      const normX = (x / rect.width) - 0.5;
-      const normY = (y / rect.height) - 0.5;
-
-      // Max degrees to tilt
-      const maxTilt = 12;
-
-      // 3D rotations based on coordinates
-      const rotateX = -normY * maxTilt;
-      const rotateY = normX * maxTilt;
-
-      // Render the tilt transform smoothly
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+  // --- 1. Panels and project cards lean a little with the mouse ---
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('.bank, .project-card').forEach(card => {
+      const maxTilt = card.matches('.bank') ? 12 : 7;
+      let frame = 0;
+      card.addEventListener('mousemove', (e) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty('--mx', x.toFixed(3));
+          card.style.setProperty('--my', y.toFixed(3));
+          card.style.transform = `perspective(1000px) rotateX(${-y * maxTilt}deg) rotateY(${x * maxTilt}deg) scale(1.015)`;
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        cancelAnimationFrame(frame);
+        card.style.transform = '';
+        card.style.removeProperty('--mx');
+        card.style.removeProperty('--my');
+      });
     });
-
-    // Reset card translation state on mouse leave
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      card.style.setProperty('--mouse-x', '50%');
-      card.style.setProperty('--mouse-y', '50%');
-    });
-  });
+  }
 
   // --- 2. Interactive Scroll Reveal & Active Links (Intersection Observer) ---
   const revealElements = document.querySelectorAll('.reveal-up');
@@ -108,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function toggleTheme() {
     const isLight = document.body.classList.toggle('light-theme');
     const newTheme = isLight ? 'light' : 'dark';
+    try { localStorage.setItem('portfolio-theme', newTheme); } catch (e) { /* private mode */ }
 
     // Toggle icons
     if (themeIcon) {

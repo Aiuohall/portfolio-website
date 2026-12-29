@@ -38,7 +38,21 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
   <!-- Premium Stylesheet -->
+  <!-- Reloading always starts at the top. Links to a section and the Back button still work as usual. -->
+  <script>
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      addEventListener('load', () => {
+        scrollTo({ top: 0, behavior: 'instant' });
+        setTimeout(() => { history.scrollRestoration = 'auto'; }, 300);
+      });
+    }
+  </script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="depth.css">
 
   <!-- Structured Data (helps Google understand who you are) -->
   <script type="application/ld+json">
@@ -65,6 +79,7 @@
   </script>
 </head>
 <body class="light-theme">
+  <script>try { if (localStorage.getItem('portfolio-theme') === 'dark') document.body.classList.remove('light-theme'); } catch (e) {}</script>
 
   <!-- Accessibility: skip straight to main content -->
   <a href="#main" class="skip-link">Skip to content</a>
@@ -105,7 +120,7 @@
       <a class="social-btn nav-resume-btn glass-panel-inner" href="source/final_Abu_Aiuohall_Md_Ratul_Resume.pdf" download>
         <i class="ti ti-download"></i> Resume
       </a>
-      <button class="theme-toggle-btn glass-panel-inner" id="theme-toggle" aria-label="Toggle cosmic theme">
+      <button class="theme-toggle-btn glass-panel-inner" id="theme-toggle" aria-label="Switch between light and dark">
         <i class="ti ti-sun"></i>
       </button>
       <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
@@ -118,70 +133,28 @@
   <main class="container" id="main">
 
     <!-- --- Section 1: Hero Section --- -->
-    <section id="about" class="hero-grid">
-      <div class="hero-content reveal-up active">
-        <div class="hero-pretitle glass-panel-inner">
-          <i class="ti ti-code"></i> Full-Stack &amp; Systems Developer
+    <section id="about" class="intro">
+      <div class="intro-top">
+        <div>
+          <p class="intro-role">Full-stack and systems developer, CS at AIUB</p>
+          <h1 class="intro-name">Abu Aiuohall<br>Md Ratul</h1>
+          <p class="intro-desc">I build web and Android apps, desktop software and low-level graphics.</p>
+          <div class="intro-actions">
+            <a class="intro-cta" href="#contact">Contact me</a>
+            <ul class="intro-links">
+            <li><a href="https://github.com/Aiuohall/" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="ti ti-brand-github" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/aiuohall-ratul-537148267/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/aiuohall_ratul?igsh=MTNvamxydWs4d25obQ==" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/share/1BQKL982qH/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a></li>
+            </ul>
+          </div>
         </div>
-        <h1 class="hero-title">Abu Aiuohall<br><span>Md Ratul</span></h1>
-        <p class="hero-desc">
-          Web &amp; App Developer crafting systems from algorithm structures to client-facing user interfaces. Building low-level graphics, full-stack frameworks, and clean systems integration.
-        </p>
-        <div class="hero-socials">
-          <a class="social-btn primary" href="#contact">
-            <i class="ti ti-send"></i> Contact Me
-          </a>
-          <a class="social-btn glass-panel-inner" href="https://github.com/Aiuohall/" target="_blank" rel="noopener">
-            <i class="ti ti-brand-github"></i> GitHub
-          </a>
-          <a class="social-btn glass-panel-inner" href="https://www.linkedin.com/in/aiuohall-ratul-537148267/" target="_blank" rel="noopener">
-            <i class="ti ti-brand-linkedin"></i> LinkedIn
-          </a>
-          <a class="social-btn glass-panel-inner" href="https://www.instagram.com/aiuohall_ratul?igsh=MTNvamxydWs4d25obQ==" target="_blank" rel="noopener">
-            <i class="ti ti-brand-instagram"></i> Instagram
-          </a>
-          <a class="social-btn glass-panel-inner" href="https://www.facebook.com/share/1BQKL982qH/" target="_blank" rel="noopener">
-            <i class="ti ti-brand-facebook"></i> Facebook
-          </a>
-        </div>
-      </div>
-      
-      <!-- Larger 3D Double Orbit Ring Portrait (Original Photo) -->
-      <div class="hero-visual reveal-up active">
-        <div class="hero-image-portal">
-
-          <!-- Ambient glow -->
-          <div class="hero-image-glow"></div>
-
-          <!-- Outer orbit ring (clockwise, with accent dot) -->
-          <div class="hero-orbit-outer"></div>
-
-          <!-- Inner orbit ring (counter-clockwise) -->
-          <div class="hero-orbit-inner"></div>
-
-          <!-- Photo frame -->
-          <div class="hero-image-frame">
-            <img src="inbound5070704838957855944.jpg"
-                 alt="Portrait of Abu Aiuohall Md Ratul"
-                 class="hero-portrait"
-                 width="370" height="370"
-                 fetchpriority="high">
-            <div class="hero-image-overlay"></div>
-          </div>
-
-          <!-- Floating badge chips -->
-          <div class="hero-floating-badge glass-panel-inner">
-            <i class="ti ti-code"></i> Developer
-          </div>
-
-          <div class="hero-floating-badge-2 glass-panel-inner">
-            <i class="ti ti-device-gamepad-2"></i> Tech Enthusiast
-          </div>
-
-          <div class="hero-floating-badge-3 glass-panel-inner">
-            <i class="ti ti-building"></i> CS @ AIUB
-          </div>
-
+        <figure class="intro-quote">
+          <blockquote cite="https://www.poetryfoundation.org/poems/42891/stopping-by-woods-on-a-snowy-evening">“But I have promises to keep, and miles to go before I sleep.”</blockquote>
+          <figcaption>— Robert Frost</figcaption>
+        </figure>
+        <div class="intro-photo">
+          <span><img src="portrait.webp" alt="Portrait of Abu Aiuohall Md Ratul" width="720" height="720" fetchpriority="high"></span>
         </div>
       </div>
     </section>
@@ -189,299 +162,217 @@
     <!-- --- Section 2: Skills Constellation --- -->
     <section id="skills">
       <div class="section-hdr reveal-up">
-        <span class="section-tagline">Architectural Capabilities</span>
         <h2 class="section-title">Technology Stack</h2>
       </div>
 
-      <div class="skills-grid-modular reveal-up">
-        
-        <!-- Category 1: Core Languages -->
-        <div class="skills-category-card glass-panel">
-          <div class="skills-cat-header">
-            <div class="skills-cat-icon icon-red">
-              <i class="ti ti-code"></i>
-            </div>
-            <div>
-              <h3 class="skills-cat-title">Core Languages</h3>
-              <span class="skills-cat-sub">Systems &amp; Scripting</span>
-            </div>
+      <div class="board-scene reveal-up">
+        <div class="board">
+          <div class="bank glass-panel">
+            <h3>Core languages</h3>
+            <ul>
+              <li class="key"><i class="ti ti-brand-python" aria-hidden="true"></i>Python</li>
+              <li class="key"><i class="ti ti-brand-typescript" aria-hidden="true"></i>TypeScript</li>
+              <li class="key"><i class="ti ti-brand-javascript" aria-hidden="true"></i>JavaScript</li>
+              <li class="key"><i class="ti ti-brand-c-sharp" aria-hidden="true"></i>C#</li>
+              <li class="key"><i class="ti ti-brand-cpp" aria-hidden="true"></i>C++</li>
+              <li class="key"><i class="ti ti-coffee" aria-hidden="true"></i>Java</li>
+              <li class="key"><i class="ti ti-math-function" aria-hidden="true"></i>R</li>
+              <li class="key"><i class="ti ti-list-search" aria-hidden="true"></i>SQL</li>
+              <li class="key alt"><i class="ti ti-brand-php" aria-hidden="true"></i>PHP</li>
+              <li class="key alt"><i class="ti ti-cube" aria-hidden="true"></i>OOP</li>
+              <li class="key alt"><i class="ti ti-binary-tree" aria-hidden="true"></i>DSA</li>
+            </ul>
           </div>
-          <div class="tags-cloud">
-            <span class="skill-tag featured">Python</span>
-            <span class="skill-tag featured">TypeScript</span>
-            <span class="skill-tag featured">JavaScript</span>
-            <span class="skill-tag featured">C#</span>
-            <span class="skill-tag featured">C++</span>
-            <span class="skill-tag featured">Java</span>
-            <span class="skill-tag featured">R</span>
-            <span class="skill-tag featured">SQL</span>
-            <span class="skill-tag">PHP</span>
-            <span class="skill-tag">OOP</span>
-            <span class="skill-tag">DSA</span>
+          <div class="bank glass-panel">
+            <h3>Backend frameworks</h3>
+            <ul>
+              <li class="key"><i class="ti ti-server-2" aria-hidden="true"></i>NestJS</li>
+              <li class="key"><i class="ti ti-brand-nodejs" aria-hidden="true"></i>Node.js</li>
+              <li class="key"><i class="ti ti-stack-2" aria-hidden="true"></i>ASP.NET Core MVC</li>
+              <li class="key"><i class="ti ti-table" aria-hidden="true"></i>Entity Framework Core</li>
+              <li class="key"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>TypeORM</li>
+              <li class="key"><i class="ti ti-brand-prisma" aria-hidden="true"></i>Prisma</li>
+              <li class="key alt"><i class="ti ti-route" aria-hidden="true"></i>Express.js</li>
+              <li class="key alt"><i class="ti ti-api" aria-hidden="true"></i>RESTful APIs</li>
+            </ul>
           </div>
-        </div>
-
-        <!-- Category 2: Backend Frameworks -->
-        <div class="skills-category-card glass-panel">
-          <div class="skills-cat-header">
-            <div class="skills-cat-icon icon-orange">
-              <i class="ti ti-server"></i>
-            </div>
-            <div>
-              <h3 class="skills-cat-title">Backend Frameworks</h3>
-              <span class="skills-cat-sub">APIs &amp; Microservices</span>
-            </div>
+          <div class="bank glass-panel">
+            <h3>Frontend frameworks</h3>
+            <ul>
+              <li class="key"><i class="ti ti-brand-nextjs" aria-hidden="true"></i>Next.js (App Router)</li>
+              <li class="key"><i class="ti ti-brand-react" aria-hidden="true"></i>React</li>
+              <li class="key"><i class="ti ti-brand-tailwind" aria-hidden="true"></i>Tailwind CSS</li>
+              <li class="key"><i class="ti ti-brand-vue" aria-hidden="true"></i>Vue.js</li>
+              <li class="key alt"><i class="ti ti-brand-bootstrap" aria-hidden="true"></i>Bootstrap</li>
+              <li class="key alt"><i class="ti ti-brand-html5" aria-hidden="true"></i>HTML5</li>
+              <li class="key alt"><i class="ti ti-brand-css3" aria-hidden="true"></i>CSS3</li>
+              <li class="key alt"><i class="ti ti-devices" aria-hidden="true"></i>Responsive Design</li>
+            </ul>
           </div>
-          <div class="tags-cloud">
-            <span class="skill-tag featured">NestJS</span>
-            <span class="skill-tag featured">Node.js</span>
-            <span class="skill-tag featured">ASP.NET Core MVC</span>
-            <span class="skill-tag featured">Entity Framework Core</span>
-            <span class="skill-tag gold">TypeORM</span>
-            <span class="skill-tag gold">Prisma</span>
-            <span class="skill-tag">Express.js</span>
-            <span class="skill-tag">RESTful APIs</span>
+          <div class="bank glass-panel">
+            <h3>Databases</h3>
+            <ul>
+              <li class="key"><i class="ti ti-database" aria-hidden="true"></i>PostgreSQL</li>
+              <li class="key"><i class="ti ti-brand-mysql" aria-hidden="true"></i>MySQL</li>
+              <li class="key"><i class="ti ti-brand-mongodb" aria-hidden="true"></i>MongoDB</li>
+              <li class="key"><i class="ti ti-server" aria-hidden="true"></i>SQL Server</li>
+              <li class="key alt"><i class="ti ti-database-cog" aria-hidden="true"></i>Oracle Database</li>
+              <li class="key alt"><i class="ti ti-database-search" aria-hidden="true"></i>Database Indexing</li>
+              <li class="key alt"><i class="ti ti-schema" aria-hidden="true"></i>Schema Design</li>
+            </ul>
           </div>
-        </div>
-
-        <!-- Category 3: Frontend Frameworks -->
-        <div class="skills-category-card glass-panel">
-          <div class="skills-cat-header">
-            <div class="skills-cat-icon icon-blue">
-              <i class="ti ti-device-laptop"></i>
-            </div>
-            <div>
-              <h3 class="skills-cat-title">Frontend Frameworks</h3>
-              <span class="skills-cat-sub">Modern Web &amp; Interfaces</span>
-            </div>
+          <div class="bank glass-panel">
+            <h3>Machine learning</h3>
+            <ul>
+              <li class="key"><i class="ti ti-chart-dots-3" aria-hidden="true"></i>scikit-learn</li>
+              <li class="key"><i class="ti ti-file-search" aria-hidden="true"></i>TF-IDF</li>
+              <li class="key"><i class="ti ti-network" aria-hidden="true"></i>CNN</li>
+              <li class="key"><i class="ti ti-brain" aria-hidden="true"></i>ConvLSTM</li>
+              <li class="key"><i class="ti ti-chart-bar" aria-hidden="true"></i>SHAP</li>
+              <li class="key"><i class="ti ti-bulb" aria-hidden="true"></i>LIME</li>
+              <li class="key"><i class="ti ti-chart-histogram" aria-hidden="true"></i>tidyverse</li>
+              <li class="key alt"><i class="ti ti-gauge" aria-hidden="true"></i>Model Benchmarking</li>
+            </ul>
           </div>
-          <div class="tags-cloud">
-            <span class="skill-tag featured">Next.js (App Router)</span>
-            <span class="skill-tag featured">React</span>
-            <span class="skill-tag featured">Tailwind CSS</span>
-            <span class="skill-tag gold">Vue.js</span>
-            <span class="skill-tag">Bootstrap</span>
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag">Responsive Design</span>
-          </div>
-        </div>
-
-        <!-- Category 4: Databases -->
-        <div class="skills-category-card glass-panel">
-          <div class="skills-cat-header">
-            <div class="skills-cat-icon icon-green">
-              <i class="ti ti-database"></i>
-            </div>
-            <div>
-              <h3 class="skills-cat-title">Databases</h3>
-              <span class="skills-cat-sub">Relational &amp; Document Stores</span>
-            </div>
-          </div>
-          <div class="tags-cloud">
-            <span class="skill-tag featured">PostgreSQL</span>
-            <span class="skill-tag featured">MySQL</span>
-            <span class="skill-tag featured">MongoDB</span>
-            <span class="skill-tag featured">SQL Server</span>
-            <span class="skill-tag">Oracle Database</span>
-            <span class="skill-tag">Database Indexing</span>
-            <span class="skill-tag">Schema Design</span>
+          <div class="bank glass-panel">
+            <h3>Tools &amp; platforms</h3>
+            <ul>
+              <li class="key"><i class="ti ti-brand-github" aria-hidden="true"></i>Git / GitHub</li>
+              <li class="key"><i class="ti ti-send" aria-hidden="true"></i>Postman</li>
+              <li class="key"><i class="ti ti-notebook" aria-hidden="true"></i>Google Colab</li>
+              <li class="key"><i class="ti ti-brand-visual-studio" aria-hidden="true"></i>Visual Studio</li>
+              <li class="key"><i class="ti ti-cpu" aria-hidden="true"></i>Arduino IDE</li>
+              <li class="key"><i class="ti ti-api-app" aria-hidden="true"></i>SwaggerUI</li>
+              <li class="key alt"><i class="ti ti-brand-vscode" aria-hidden="true"></i>VS Code</li>
+              <li class="key alt"><i class="ti ti-components" aria-hidden="true"></i>OpenGL / GLUT</li>
+            </ul>
           </div>
         </div>
-
-        <!-- Category 5: Machine Learning -->
-        <div class="skills-category-card glass-panel">
-          <div class="skills-cat-header">
-            <div class="skills-cat-icon icon-purple">
-              <i class="ti ti-brain"></i>
-            </div>
-            <div>
-              <h3 class="skills-cat-title">Machine Learning</h3>
-              <span class="skills-cat-sub">Modeling &amp; Explainability</span>
-            </div>
-          </div>
-          <div class="tags-cloud">
-            <span class="skill-tag featured">scikit-learn</span>
-            <span class="skill-tag featured">TF-IDF</span>
-            <span class="skill-tag featured">CNN</span>
-            <span class="skill-tag featured">ConvLSTM</span>
-            <span class="skill-tag featured">SHAP</span>
-            <span class="skill-tag featured">LIME</span>
-            <span class="skill-tag gold">tidyverse</span>
-            <span class="skill-tag">Model Benchmarking</span>
-          </div>
-        </div>
-
-        <!-- Category 6: Tools & Platforms -->
-        <div class="skills-category-card glass-panel">
-          <div class="skills-cat-header">
-            <div class="skills-cat-icon icon-cyan">
-              <i class="ti ti-tools"></i>
-            </div>
-            <div>
-              <h3 class="skills-cat-title">Tools &amp; Platforms</h3>
-              <span class="skills-cat-sub">DevOps &amp; Development</span>
-            </div>
-          </div>
-          <div class="tags-cloud">
-            <span class="skill-tag featured">Git / GitHub</span>
-            <span class="skill-tag featured">Postman</span>
-            <span class="skill-tag featured">Google Colab</span>
-            <span class="skill-tag featured">Visual Studio</span>
-            <span class="skill-tag gold">Arduino IDE</span>
-            <span class="skill-tag gold">SwaggerUI</span>
-            <span class="skill-tag">VS Code</span>
-            <span class="skill-tag">OpenGL / GLUT</span>
-          </div>
-        </div>
-
       </div>
     </section>
 
     <!-- --- Section 3: Project Grid --- -->
     <section id="projects">
       <div class="section-hdr reveal-up">
-        <span class="section-tagline">Engineered Solutions</span>
         <h2 class="section-title">Featured Work</h2>
       </div>
 
       <div class="projects-grid">
 
-        <!-- Project 1 — File Management System -->
-        <div class="project-card glass-panel reveal-up" id="proj-01">
+        <!-- Project 1 — Mistri (Mobile App) -->
+        <div class="project-card glass-panel reveal-up" id="proj-08">
           <div class="project-thumb">
-            <img src="screenshots/needynest.png" alt="NeedyNest login screen" loading="lazy">
+            <img src="screenshots/mistri.png" alt="Mistri roadside assistance app website" loading="lazy">
           </div>
           <div class="project-card-top">
             <span class="project-num">PRJ — 001</span>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="project-badge badge-gold">Featured</span>
-              <a href="https://github.com/Aiuohall/NeedyNest" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
+              <span class="project-badge badge-blue">Mobile App</span>
+              <span class="project-badge badge-live"><i class="ti ti-world"></i> Live</span>
+              <a href="https://github.com/Aiuohall/Mistri-" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
                 <i class="ti ti-brand-github"></i>
               </a>
             </div>
           </div>
           <div>
-            <h3 class="project-title">NeedyNest — Community Resource Platform</h3>
-            <p class="project-desc">A role-based desktop application (Admin, Moderator, User, Distributor) for sharing community resources and managing courses — featuring secure login with hashed passwords, an admin analytics dashboard, course enrollment &amp; payments, material uploads, and full CRUD over a SQL Server backend.</p>
+            <h3 class="project-title">Mistri (<span lang="bn">মিস্ত্রি</span>) — Roadside Assistance App</h3>
+            <p class="project-desc">A Bangladesh-first mobile app that connects drivers with nearby verified mechanics when their vehicle breaks down. Features map-based mechanic search, live job tracking, in-app chat and voice calls, and full Bangla and English interfaces, backed by a NestJS API and a Next.js admin console.</p>
             <div class="project-clone-box">
               <span class="clone-label"><i class="ti ti-terminal-2"></i> Clone</span>
-              <code class="clone-code">git clone https://github.com/Aiuohall/NeedyNest.git</code>
-              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/Aiuohall/NeedyNest.git')" aria-label="Copy clone command">
+              <code class="clone-code">git clone https://github.com/Aiuohall/Mistri-.git</code>
+              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/Aiuohall/Mistri-.git')" aria-label="Copy clone command">
                 <i class="ti ti-copy"></i>
               </button>
             </div>
           </div>
+          <div class="project-links">
+            <a class="project-link-btn live" href="https://mistri.aiuohall.dev/" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Live Site</a>
+            <a class="project-link-btn ghost" href="https://github.com/Aiuohall/Mistri-/releases/latest" target="_blank" rel="noopener"><i class="ti ti-brand-android"></i> Android App</a>
+          </div>
           <div class="project-tags">
-            <span class="proj-tech-tag">C#</span>
-            <span class="proj-tech-tag">WinForms</span>
-            <span class="proj-tech-tag">.NET</span>
-            <span class="proj-tech-tag">SQL Server</span>
-            <span class="proj-tech-tag">OOP</span>
+            <span class="proj-tech-tag ts-badge">TypeScript</span>
+            <span class="proj-tech-tag">React Native</span>
+            <span class="proj-tech-tag">Expo</span>
+            <span class="proj-tech-tag">NestJS</span>
+            <span class="proj-tech-tag">Next.js</span>
+            <span class="proj-tech-tag">PostGIS</span>
+            <span class="proj-tech-tag">Supabase</span>
           </div>
         </div>
 
-        <!-- Project 2 — Food Blog -->
-        <div class="project-card glass-panel reveal-up" id="proj-02">
+        <!-- Project 2 — Purebreed (Delivered Client Project) -->
+        <div class="project-card glass-panel reveal-up" id="proj-07">
           <div class="project-thumb">
-            <img src="screenshots/food-blog.png" alt="ART Food Blog home page" loading="lazy">
+            <img src="screenshots/purebreed.png" alt="Purebreed natural foods storefront" loading="lazy">
           </div>
           <div class="project-card-top">
             <span class="project-num">PRJ — 002</span>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="project-badge badge-blue">Full-Stack</span>
-              <a href="https://github.com/ar-sohan/Food_Blog" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
-                <i class="ti ti-brand-github"></i>
-              </a>
+              <span class="project-badge badge-green">Client Project</span>
+              <span class="project-badge badge-live"><i class="ti ti-circle-check"></i> Delivered</span>
             </div>
           </div>
           <div>
-            <h3 class="project-title">Food Blog Website</h3>
-            <p class="project-desc">A dynamic server-side food blog with database-driven posts, clean content flow, and a responsive frontend — hosted on Apache with MySQL backend.</p>
-            <div class="project-clone-box">
-              <span class="clone-label"><i class="ti ti-terminal-2"></i> Clone</span>
-              <code class="clone-code">git clone https://github.com/ar-sohan/Food_Blog.git</code>
-              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/ar-sohan/Food_Blog.git')" aria-label="Copy clone command">
-                <i class="ti ti-copy"></i>
-              </button>
-            </div>
+            <h3 class="project-title">Purebreed — Natural Foods Storefront</h3>
+            <p class="project-desc">A delivered client website for Purebreed, presenting its spices, oils, pastes, R&amp;D products, and wholesale offerings through a polished, responsive e-commerce storefront designed for customers across Bangladesh.</p>
           </div>
-          <!-- 🔗 Add your live URL: set href to the live link and remove "disabled" -->
           <div class="project-links">
-            <a class="project-link-btn live disabled" href="#" aria-disabled="true"><i class="ti ti-external-link"></i> Live Site</a>
+            <a class="project-link-btn live" href="https://purebreed-vert.vercel.app/" target="_blank" rel="noopener"><i class="ti ti-shopping-cart"></i> Order from Purebreed</a>
           </div>
           <div class="project-tags">
-            <span class="proj-tech-tag">PHP</span>
-            <span class="proj-tech-tag">Apache</span>
-            <span class="proj-tech-tag">MySQL</span>
-            <span class="proj-tech-tag">HTML/CSS</span>
+            <span class="proj-tech-tag">Client Project</span>
+            <span class="proj-tech-tag">E-commerce</span>
+            <span class="proj-tech-tag">Responsive Design</span>
           </div>
         </div>
 
-        <!-- Project 3 — Supershop Management System -->
-        <div class="project-card glass-panel reveal-up" id="proj-03">
+        <!-- Project 3 — TaskFlow (Deployed / Real World) -->
+        <div class="project-card glass-panel reveal-up" id="proj-06">
           <div class="project-thumb">
-            <img src="screenshots/supershop.png" alt="Supershop Retail Management &amp; Inventory Billing System" loading="lazy">
+            <img src="screenshots/taskflow.png" alt="TaskFlow dashboard screenshot" loading="lazy">
           </div>
           <div class="project-card-top">
             <span class="project-num">PRJ — 003</span>
-            <span class="project-badge badge-green">Java</span>
-          </div>
-          <div>
-            <h3 class="project-title">Supershop Management System</h3>
-            <p class="project-desc">A complete retail inventory, cashier billing, and store management system engineered with clean object-oriented architecture in Java — featuring stock tracking, automated receipt generation, transaction logging, and cashier authentication.</p>
-          </div>
-          <div class="project-tags">
-            <span class="proj-tech-tag">Java</span>
-            <span class="proj-tech-tag">OOP</span>
-            <span class="proj-tech-tag">Retail ERP</span>
-            <span class="proj-tech-tag">Inventory Management</span>
-          </div>
-        </div>
-
-        <!-- Project 4 — OpenGL -->
-        <div class="project-card glass-panel reveal-up" id="proj-04">
-          <div class="project-thumb">
-            <img src="screenshots/opengl.png" alt="A Journey Through Education — OpenGL intro screen" loading="lazy" style="object-position:center;">
-          </div>
-          <div class="project-card-top">
-            <span class="project-num">PRJ — 004</span>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="project-badge badge-red">OpenGL</span>
-              <a href="https://github.com/Aiuohall/OpenGL-Glut-Project" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
+              <span class="project-badge badge-blue">Full-Stack</span>
+              <span class="project-badge badge-live"><i class="ti ti-world"></i> Live</span>
+              <a href="https://github.com/Aiuohall/taskflow" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
                 <i class="ti ti-brand-github"></i>
               </a>
             </div>
           </div>
           <div>
-            <h3 class="project-title">OpenGL / GLUT Graphics Project</h3>
-            <p class="project-desc">A low-level graphics application demonstrating real-time rendering, geometric transformations, and structured 2D/3D scene construction using C++ and OpenGL.</p>
+            <h3 class="project-title">TaskFlow — Project &amp; Task Manager</h3>
+            <p class="project-desc">A deployed full-stack productivity app for managing projects and tasks, now on the web and as an Android app (v1.1). Features drag-and-drop kanban boards, list and calendar views, checklists, project chat with file sharing, and a live analytics dashboard. Built with React, Express, and MongoDB, and packaged for Android with Capacitor.</p>
             <div class="project-clone-box">
               <span class="clone-label"><i class="ti ti-terminal-2"></i> Clone</span>
-              <code class="clone-code">git clone https://github.com/Aiuohall/OpenGL-Glut-Project.git</code>
-              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/Aiuohall/OpenGL-Glut-Project.git')" aria-label="Copy clone command">
+              <code class="clone-code">git clone https://github.com/Aiuohall/taskflow.git</code>
+              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/Aiuohall/taskflow.git')" aria-label="Copy clone command">
                 <i class="ti ti-copy"></i>
               </button>
             </div>
           </div>
-          <!-- 🔗 Add your live URL: set href to the live link and remove "disabled" -->
           <div class="project-links">
-            <a class="project-link-btn live disabled" href="#" aria-disabled="true"><i class="ti ti-external-link"></i> Live Site</a>
+            <a class="project-link-btn live" href="https://taskflow.aiuohall.dev/" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Live Site</a>
+            <a class="project-link-btn ghost" href="https://taskflow.aiuohall.dev/downloads/TaskFlow.apk"><i class="ti ti-brand-android"></i> Android App</a>
           </div>
           <div class="project-tags">
-            <span class="proj-tech-tag">C++</span>
-            <span class="proj-tech-tag">OpenGL</span>
-            <span class="proj-tech-tag">GLUT</span>
+            <span class="proj-tech-tag">React</span>
+            <span class="proj-tech-tag">Node.js</span>
+            <span class="proj-tech-tag">Express</span>
+            <span class="proj-tech-tag">MongoDB</span>
+            <span class="proj-tech-tag">Capacitor</span>
+            <span class="proj-tech-tag">Android</span>
           </div>
         </div>
 
-        <!-- Project 5 — Bari-Jao (Real World) -->
+        <!-- Project 4 — Bari-Jao (Real World) -->
         <div class="project-card glass-panel reveal-up" id="proj-05">
           <div class="project-thumb">
             <img src="screenshots/barijao.png" alt="BariJao Eid Ticket Exchange home page" loading="lazy">
           </div>
           <div class="project-card-top">
-            <span class="project-num">PRJ — 005</span>
+            <span class="project-num">PRJ — 004</span>
             <div style="display:flex;gap:8px;align-items:center;">
               <span class="project-badge badge-blue">Full-Stack</span>
               <span class="project-badge badge-live"><i class="ti ti-world"></i> Real World</span>
@@ -512,66 +403,131 @@
           </div>
         </div>
 
-        <!-- Project 6 — TaskFlow (Deployed / Real World) -->
-        <div class="project-card glass-panel reveal-up" id="proj-06">
+        <!-- Project 5 — File Management System -->
+        <div class="project-card glass-panel reveal-up" id="proj-01">
           <div class="project-thumb">
-            <img src="screenshots/taskflow.png" alt="TaskFlow dashboard screenshot" loading="lazy">
+            <img src="screenshots/needynest.png" alt="NeedyNest login screen" loading="lazy">
           </div>
           <div class="project-card-top">
-            <span class="project-num">PRJ — 006</span>
+            <span class="project-num">PRJ — 005</span>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="project-badge badge-blue">Full-Stack</span>
-              <span class="project-badge badge-live"><i class="ti ti-world"></i> Live</span>
-              <a href="https://github.com/Aiuohall/taskflow" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
+              <span class="project-badge badge-gold">Featured</span>
+              <a href="https://github.com/Aiuohall/NeedyNest" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
                 <i class="ti ti-brand-github"></i>
               </a>
             </div>
           </div>
           <div>
-            <h3 class="project-title">TaskFlow — Project &amp; Task Manager</h3>
-            <p class="project-desc">A deployed full-stack productivity app for managing projects and tasks — featuring user authentication, a live analytics dashboard (tasks by status, weekly completions), deadline tracking, activity feeds, and full CRUD. Built with React, Express, and MongoDB.</p>
+            <h3 class="project-title">NeedyNest — Community Resource Platform</h3>
+            <p class="project-desc">A role-based desktop application (Admin, Moderator, User, Distributor) for sharing community resources and managing courses — featuring secure login with hashed passwords, an admin analytics dashboard, course enrollment &amp; payments, material uploads, and full CRUD over a SQL Server backend.</p>
             <div class="project-clone-box">
               <span class="clone-label"><i class="ti ti-terminal-2"></i> Clone</span>
-              <code class="clone-code">git clone https://github.com/Aiuohall/taskflow.git</code>
-              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/Aiuohall/taskflow.git')" aria-label="Copy clone command">
+              <code class="clone-code">git clone https://github.com/Aiuohall/NeedyNest.git</code>
+              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/Aiuohall/NeedyNest.git')" aria-label="Copy clone command">
                 <i class="ti ti-copy"></i>
               </button>
             </div>
           </div>
-          <div class="project-links">
-            <a class="project-link-btn live" href="https://taskflow-aiuohall.netlify.app/" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Live Site</a>
-          </div>
           <div class="project-tags">
-            <span class="proj-tech-tag">React</span>
-            <span class="proj-tech-tag">Node.js</span>
-            <span class="proj-tech-tag">Express</span>
-            <span class="proj-tech-tag">MongoDB</span>
+            <span class="proj-tech-tag">C#</span>
+            <span class="proj-tech-tag">WinForms</span>
+            <span class="proj-tech-tag">.NET</span>
+            <span class="proj-tech-tag">SQL Server</span>
+            <span class="proj-tech-tag">OOP</span>
           </div>
         </div>
 
-        <!-- Project 7 — Purebreed (Delivered Client Project) -->
-        <div class="project-card glass-panel reveal-up" id="proj-07">
+        <!-- Project 6 — Food Blog -->
+        <div class="project-card glass-panel reveal-up" id="proj-02">
           <div class="project-thumb">
-            <img src="screenshots/purebreed.png" alt="Purebreed natural foods storefront" loading="lazy">
+            <img src="screenshots/food-blog.png" alt="ART Food Blog home page" loading="lazy">
           </div>
           <div class="project-card-top">
-            <span class="project-num">PRJ — 007</span>
+            <span class="project-num">PRJ — 006</span>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="project-badge badge-green">Client Project</span>
-              <span class="project-badge badge-live"><i class="ti ti-circle-check"></i> Delivered</span>
+              <span class="project-badge badge-blue">Full-Stack</span>
+              <a href="https://github.com/ar-sohan/Food_Blog" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
+                <i class="ti ti-brand-github"></i>
+              </a>
             </div>
           </div>
           <div>
-            <h3 class="project-title">Purebreed — Natural Foods Storefront</h3>
-            <p class="project-desc">A delivered client website for Purebreed, presenting its spices, oils, pastes, R&amp;D products, and wholesale offerings through a polished, responsive e-commerce storefront designed for customers across Bangladesh.</p>
+            <h3 class="project-title">Food Blog Website</h3>
+            <p class="project-desc">A dynamic server-side food blog with database-driven posts, clean content flow, and a responsive frontend — hosted on Apache with MySQL backend.</p>
+            <div class="project-clone-box">
+              <span class="clone-label"><i class="ti ti-terminal-2"></i> Clone</span>
+              <code class="clone-code">git clone https://github.com/ar-sohan/Food_Blog.git</code>
+              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/ar-sohan/Food_Blog.git')" aria-label="Copy clone command">
+                <i class="ti ti-copy"></i>
+              </button>
+            </div>
           </div>
+          <!-- 🔗 Add your live URL: set href to the live link and remove "disabled" -->
           <div class="project-links">
-            <a class="project-link-btn live" href="https://purebreed-vert.vercel.app/" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Visit Live Site</a>
+            <a class="project-link-btn live disabled" href="#" aria-disabled="true"><i class="ti ti-external-link"></i> Live Site</a>
           </div>
           <div class="project-tags">
-            <span class="proj-tech-tag">Client Project</span>
-            <span class="proj-tech-tag">E-commerce</span>
-            <span class="proj-tech-tag">Responsive Design</span>
+            <span class="proj-tech-tag">PHP</span>
+            <span class="proj-tech-tag">Apache</span>
+            <span class="proj-tech-tag">MySQL</span>
+            <span class="proj-tech-tag">HTML/CSS</span>
+          </div>
+        </div>
+
+        <!-- Project 7 — Supershop Management System -->
+        <div class="project-card glass-panel reveal-up" id="proj-03">
+          <div class="project-thumb">
+            <img src="screenshots/supershop.png" alt="Supershop Retail Management &amp; Inventory Billing System" loading="lazy">
+          </div>
+          <div class="project-card-top">
+            <span class="project-num">PRJ — 007</span>
+            <span class="project-badge badge-green">Java</span>
+          </div>
+          <div>
+            <h3 class="project-title">Supershop Management System</h3>
+            <p class="project-desc">A complete retail inventory, cashier billing, and store management system engineered with clean object-oriented architecture in Java — featuring stock tracking, automated receipt generation, transaction logging, and cashier authentication.</p>
+          </div>
+          <div class="project-tags">
+            <span class="proj-tech-tag">Java</span>
+            <span class="proj-tech-tag">OOP</span>
+            <span class="proj-tech-tag">Retail ERP</span>
+            <span class="proj-tech-tag">Inventory Management</span>
+          </div>
+        </div>
+
+        <!-- Project 8 — OpenGL -->
+        <div class="project-card glass-panel reveal-up" id="proj-04">
+          <div class="project-thumb">
+            <img src="screenshots/opengl.png" alt="A Journey Through Education — OpenGL intro screen" loading="lazy" style="object-position:center;">
+          </div>
+          <div class="project-card-top">
+            <span class="project-num">PRJ — 008</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="project-badge badge-red">OpenGL</span>
+              <a href="https://github.com/Aiuohall/OpenGL-Glut-Project" target="_blank" rel="noopener" class="project-git-link" aria-label="GitHub Repository">
+                <i class="ti ti-brand-github"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h3 class="project-title">OpenGL / GLUT Graphics Project</h3>
+            <p class="project-desc">A low-level graphics application demonstrating real-time rendering, geometric transformations, and structured 2D/3D scene construction using C++ and OpenGL.</p>
+            <div class="project-clone-box">
+              <span class="clone-label"><i class="ti ti-terminal-2"></i> Clone</span>
+              <code class="clone-code">git clone https://github.com/Aiuohall/OpenGL-Glut-Project.git</code>
+              <button class="clone-copy-btn" onclick="copyClone(this, 'git clone https://github.com/Aiuohall/OpenGL-Glut-Project.git')" aria-label="Copy clone command">
+                <i class="ti ti-copy"></i>
+              </button>
+            </div>
+          </div>
+          <!-- 🔗 Add your live URL: set href to the live link and remove "disabled" -->
+          <div class="project-links">
+            <a class="project-link-btn live disabled" href="#" aria-disabled="true"><i class="ti ti-external-link"></i> Live Site</a>
+          </div>
+          <div class="project-tags">
+            <span class="proj-tech-tag">C++</span>
+            <span class="proj-tech-tag">OpenGL</span>
+            <span class="proj-tech-tag">GLUT</span>
           </div>
         </div>
 
@@ -581,7 +537,6 @@
     <!-- --- Section 3.5: Beyond the Classroom (Poster Presentations) --- -->
     <section id="beyond">
       <div class="section-hdr reveal-up">
-        <span class="section-tagline">Academic Research</span>
         <h2 class="section-title">Beyond the Classroom</h2>
       </div>
 
@@ -691,7 +646,6 @@
     <!-- --- Section 4: Blog Section --- -->
     <section id="blog">
       <div class="section-hdr reveal-up">
-        <span class="section-tagline">Systems Thinking</span>
         <h2 class="section-title">Technical Writings</h2>
       </div>
 
@@ -796,7 +750,6 @@
     <!-- --- Section 5: Education --- -->
     <section id="edu">
       <div class="section-hdr reveal-up">
-        <span class="section-tagline">Academic Foundation</span>
         <h2 class="section-title">Education</h2>
       </div>
 
@@ -816,7 +769,6 @@
     <!-- --- Section 6: Contact Portal --- -->
     <section id="contact">
       <div class="section-hdr reveal-up">
-        <span class="section-tagline">Establish Connection</span>
         <h2 class="section-title">Get in Touch</h2>
       </div>
 
@@ -903,11 +855,11 @@
           <div class="form-group-row">
             <div class="form-group">
               <label class="form-label" for="cf-name">Your Name *</label>
-              <input class="form-input" type="text" id="cf-name" name="name" placeholder="John Doe" required>
+              <input class="form-input" type="text" id="cf-name" name="name" placeholder="Your name" required>
             </div>
             <div class="form-group">
               <label class="form-label" for="cf-email">Your Email *</label>
-              <input class="form-input" type="email" id="cf-email" name="email" placeholder="john@example.com" required>
+              <input class="form-input" type="email" id="cf-email" name="email" placeholder="you@example.com" required>
             </div>
           </div>
 

@@ -1,0 +1,80 @@
+/* ============================================================
+   TOP SECTION
+   ============================================================ */
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rim: rgba(255, 255, 255, 0.55);
+  --rim-soft: rgba(255, 255, 255, 0.16);
+  --pane-fill: rgba(255, 255, 255, 0.07);
+  --pane-shadow: rgba(0, 0, 0, 0.55);
+}
+body.light-theme {
+  --rim: #fff;
+  --rim-soft: rgba(120, 50, 60, 0.18);
+  --pane-fill: rgba(255, 255, 255, 0.3);
+  --pane-shadow: rgba(90, 35, 50, 0.32);
+}
+
+.intro { display: flex; align-items: center; min-height: min(calc(100vh - 77px), 720px); padding-top: 64px; padding-bottom: 64px; }
+.intro-top {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 64px;
+  align-items: center;
+}
+.intro-role { font-size: 18px; line-height: 28px; color: var(--text-muted); margin: 0 0 12px; text-wrap: balance; }
+.intro-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0;
+}
+.intro-desc { font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 34rem; margin: 20px 0 0; text-wrap: balance; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.intro-cta {
+  display: inline-flex; align-items: center; height: 48px; padding: 0 20px;
+  border-radius: 10px; background: #c4282c; color: #fff;
+  font-size: 15px; font-weight: 500; text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+.intro-cta:hover { background: #a91f25; }
+.intro-cta:active { transform: scale(0.98); }
+.intro-links { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.intro-links a {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px;
+  color: var(--text-muted); font-size: 20px; text-decoration: none;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.intro-links a:hover { color: var(--text); background: var(--pane-fill); }
+
+/* The portrait sits in a thick ring of clear glass. Nothing goes on top of it. */
+.intro-photo {
+  width: 376px; height: 376px; padding: 16px; border-radius: 50%;
+  background: var(--pane-fill); isolation: isolate;
+  box-shadow:
+    inset 0 0 0 1.5px var(--rim), inset 0 3px 6px var(--rim),
+    0 0 0 1px var(--rim-soft), 0 28px 48px -24px var(--pane-shadow);
+}
+.intro-photo span { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1.5px var(--rim); }
+.intro-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* A quieter menu bar: the current section is a step of glass, not a glowing pill */
+.nav-menu a.active { color: var(--text); background: var(--pane-fill); box-shadow: inset 0 0 0 1px var(--rim), 0 0 0 1px var(--rim-soft); }
+.nav-menu a:focus-visible, .intro a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.project-card { scroll-margin-top: 120px; }
+
+@media (max-width: 1100px) {
+  .intro-photo { width: 280px; height: 280px; }
+}
+@media (max-width: 760px) {
+  .intro { min-height: 0; padding-top: 56px; }
+  .intro-actions { gap: 12px; }
+  .intro-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .intro-photo { order: -1; width: 184px; height: 184px; padding: 10px; }
+  .intro-role, .intro-desc { font-size: 16px; line-height: 24px; }
+}

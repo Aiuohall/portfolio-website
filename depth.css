@@ -294,3 +294,43 @@ body .blog-visual svg rect, body .blog-visual svg circle { fill: var(--key); fil
 }
 @media (max-width: 359px) { .intro-photo { --d: 204px; } }
 @media (prefers-reduced-motion: reduce) { .orbit:not(.orbit-in)::before, .orbit:not(.orbit-in)::after, .rim-tags li { animation: none; } }
+
+/* ---- Article scenes: small isometric drawings, shared by the cards and the article covers ---- */
+:root {
+  --w1: #e9eef6; --w2: #aab7ca; --w3: #8492a8; --n1: #6a7c9f; --n2: #4a5a79; --n3: #35425c;
+  --b1: #a9c4fb; --b2: #7499e6; --b3: #5377c4; --r1: #ee5f61; --r2: #c4282c; --r3: #8f1a1e;
+  --land: #2b3547; --road: #55637c; --water: #35588f; --park: #2f6650; --shade: rgba(0, 0, 0, 0.42);
+}
+body.light-theme {
+  --w1: #ffffff; --w2: #d3dce8; --w3: #b3c0d1; --n1: #566684; --n2: #36445f; --n3: #253149;
+  --land: #edf1f6; --road: #c3cedc; --water: #a9c8f3; --park: #b5dcc3; --shade: rgba(34, 48, 70, 0.2);
+}
+.scene { display: block; width: 100%; height: 100%; overflow: visible; }
+.scene polygon { stroke-width: 0.6; stroke-linejoin: round; }
+.k-w .t { fill: var(--w1); stroke: var(--w1); } .k-w .l { fill: var(--w2); stroke: var(--w2); } .k-w .r { fill: var(--w3); stroke: var(--w3); }
+.k-n .t { fill: var(--n1); stroke: var(--n1); } .k-n .l { fill: var(--n2); stroke: var(--n2); } .k-n .r { fill: var(--n3); stroke: var(--n3); }
+.k-b .t { fill: var(--b1); stroke: var(--b1); } .k-b .l { fill: var(--b2); stroke: var(--b2); } .k-b .r { fill: var(--b3); stroke: var(--b3); }
+.k-r .t { fill: var(--r1); stroke: var(--r1); } .k-r .l { fill: var(--r2); stroke: var(--r2); } .k-r .r { fill: var(--r3); stroke: var(--r3); }
+.scene .sh { fill: var(--shade); filter: blur(5px); }
+.scene .sh2 { fill: var(--shade); }
+.scene .slot { fill: rgba(10, 18, 34, 0.24); }
+.scene .on { fill: #7df0b0; } .scene .off { fill: #ff8f8a; }
+.scene .door { fill: rgba(40, 4, 8, 0.5); } .scene .screen { fill: var(--b2); }
+.scene .land { fill: var(--land); } .scene .road { fill: var(--road); } .scene .water { fill: var(--water); } .scene .park { fill: var(--park); }
+.scene .guide, .scene .wire, .scene .edge, .scene .route, .scene .tip { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .guide { stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 2 6; opacity: 0.7; }
+.scene .wire, .scene .tip { stroke: var(--accent); stroke-width: 2.5; } .scene .wire { stroke-dasharray: 1 7; }
+.scene .edge { stroke: var(--text-dim); stroke-width: 2.5; } .scene .edge.hot { stroke: var(--accent); stroke-width: 4; }
+.scene .route { stroke: var(--r2); stroke-width: 6; }
+.scene .chip { fill: var(--key); stroke: var(--line); }
+.scene .tx { fill: var(--text); font: 500 13px var(--font-body); }
+.b-w .o { fill: var(--w2); } .b-w .h { fill: var(--w1); } .b-n .o { fill: var(--n2); } .b-n .h { fill: var(--n1); } .b-r .o { fill: var(--r2); } .b-r .h { fill: var(--r1); }
+.scene .cloud-t { fill: var(--w1); } .scene .cloud-b { fill: var(--w3); }
+.pin-r path { fill: var(--r2); } .pin-n path { fill: var(--n2); } .pin circle { fill: #fff; }
+.pin .ic { fill: none; stroke: #17191e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mv { offset-rotate: 0deg; offset-distance: 45%; animation: travel 5s linear infinite; }
+.bob { animation: bob 2.4s ease-in-out infinite alternate; }
+.pin-r .bob { animation-delay: -1.2s; }
+@keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 8%, 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes bob { to { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .mv, .bob { animation: none !important; } }

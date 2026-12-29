@@ -14,7 +14,7 @@ body.light-theme { --c-hot: #c4282c; --c-amber: #9a5600; --c-blue: #2c5fd6; --c-
 .article-cat, body .article-cat { padding: 0; background: none; border: 0; color: var(--text-muted); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .article-title { font-size: clamp(32px, 5vw, 46px); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; margin: 12px 0 20px; text-wrap: balance; }
 .article-meta { gap: 8px 20px; font-size: 14px; padding-bottom: 24px; border-color: var(--line); }
-.article-cover { height: auto; aspect-ratio: 760 / 240; margin: 32px 0; border-radius: 20px; border-color: var(--line); background: var(--well); }
+.article-cover { height: auto; aspect-ratio: 760 / 330; margin: 32px 0; padding: 12px; border-radius: 20px; border-color: var(--line); background: var(--well); }
 .article-body { font-size: 17px; line-height: 1.75; }
 .article-body .lead { font-size: 20px; line-height: 1.6; font-weight: 400; }
 .article-body h2 { font-size: 27px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; margin: 48px 0 16px; }

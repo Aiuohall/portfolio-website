@@ -161,7 +161,6 @@ body .blog-visual svg .bv-line, body .blog-visual svg .bv-curve:first-of-type { 
 body .blog-visual svg .bv-area { fill: none; }
 .blog-readmore { color: var(--accent); }
 
-@media (max-width: 1100px) { .intro-photo { width: 300px; height: 300px; } }
 @media (max-width: 1020px) {
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -171,7 +170,7 @@ body .blog-visual svg .bv-area { fill: none; }
 }
 @media (max-width: 760px) {
   .intro { padding: 48px 0 24px; }
-  .intro-photo { width: 192px; height: 192px; padding: 6px; }
+  .intro-photo { padding: 6px; }
   .intro-links { gap: 8px; }
   .intro-links a { width: 40px; height: 40px; }
   .board { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -249,7 +248,7 @@ body .blog-visual svg rect, body .blog-visual svg circle { fill: var(--key); fil
 .intro-quote { justify-self: center; width: 100%; max-width: 288px; margin: 0; }
 .intro-quote blockquote { margin: 0; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: clamp(30px, 2.4vw, 34px); line-height: 1.24; color: var(--text); text-indent: -0.42em; text-wrap: balance; }
 .intro-quote figcaption { margin-top: 16px; font-size: 17px; line-height: 24px; text-align: left; color: var(--text-muted); }
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .intro-top { grid-template-columns: minmax(0, 1fr) auto; gap: 32px; }
   .intro-quote { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; max-width: none; }
 }
@@ -258,3 +257,40 @@ body .blog-visual svg rect, body .blog-visual svg circle { fill: var(--key); fil
   .intro-quote { grid-row: auto; }
   .intro-quote blockquote { font-size: 28px; }
 }
+
+/* ---- Portrait: orbit rings, and labels that travel along the edge of the picture ---- */
+.intro-photo { --d: clamp(348px, 28.6vw, 412px); }
+.orbit { position: absolute; inset: -24px; border-radius: 50%; border: 1.5px solid rgba(var(--accent-rgb), 0.3); pointer-events: none; }
+.orbit-in { inset: -11px; border: 1.5px dashed var(--text-dim); opacity: 0.4; }
+/* Only the dots turn; turning the ring itself would widen the page */
+.orbit { --o: calc(var(--d) / 2 + 23px); }
+.orbit:not(.orbit-in)::before, .orbit:not(.orbit-in)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: var(--act); transform: rotate(0deg) translateY(calc(-1 * var(--o))); animation: orbit 24s linear infinite; }
+.orbit:not(.orbit-in)::after { width: 8px; height: 8px; margin: -4px; background: var(--text-dim); transform: rotate(180deg) translateY(calc(-1 * var(--o))); animation-delay: -12s; }
+.rim-tags { margin: 0; padding: 0; list-style: none; }
+/* Each label's centre stays on the picture's edge: turn to --from, step out one radius, turn back upright */
+.rim-tags li {
+  position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;
+  border-radius: 18px; background: var(--key); color: var(--text); font-size: 14px; font-weight: 500; white-space: nowrap;
+  box-shadow: inset 0 1px 0 var(--shine), 0 0 0 1px var(--line), 0 3px 0 var(--key-front), 0 12px 16px -6px var(--cast);
+  transform: translate(-50%, -50%) rotate(var(--from)) translateX(calc(var(--d) / 2)) rotate(calc(-1 * var(--from)));
+  animation: rim 6s ease-in-out infinite alternate;
+}
+.rim-tags i { font-size: 17px; color: var(--accent); }
+.rim-tags li:nth-child(1) { --from: -58deg; --to: -34deg; }
+.rim-tags li:nth-child(2) { --from: 66deg; --to: 40deg; animation-duration: 7s; }
+.rim-tags li:nth-child(3) { --from: 128deg; --to: 154deg; animation-duration: 8s; }
+@keyframes orbit { from { transform: rotate(0deg) translateY(calc(-1 * var(--o))); } to { transform: rotate(360deg) translateY(calc(-1 * var(--o))); } }
+@keyframes rim { to { transform: translate(-50%, -50%) rotate(var(--to)) translateX(calc(var(--d) / 2)) rotate(calc(-1 * var(--to))); } }
+@media (max-width: 1400px) { .intro-photo { margin-right: 24px; } }
+@media (max-width: 1280px) { .intro-photo { --d: 348px; } }
+@media (max-width: 900px) { .intro-photo { --d: 288px; } }
+@media (max-width: 760px) {
+  .intro-photo { --d: 232px; margin: 16px 0 16px 20px; }
+  .orbit { inset: -16px; --o: calc(var(--d) / 2 + 15px); } .orbit-in { inset: -8px; }
+  .rim-tags li { height: 30px; padding: 0 11px; gap: 6px; font-size: 12.5px; }
+  .rim-tags i { font-size: 15px; }
+  .rim-tags li:nth-child(2) { --from: 54deg; --to: 32deg; }
+  .rim-tags li:nth-child(3) { --from: 134deg; --to: 152deg; }
+}
+@media (max-width: 359px) { .intro-photo { --d: 204px; } }
+@media (prefers-reduced-motion: reduce) { .orbit:not(.orbit-in)::before, .orbit:not(.orbit-in)::after, .rim-tags li { animation: none; } }
